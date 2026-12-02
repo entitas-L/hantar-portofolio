@@ -2084,6 +2084,15 @@ button {
   background: #FFFFFF;
 }
 
+.artifact-btn--tall img {
+  object-fit: cover;
+  object-position: top center;
+}
+
+.lightbox-stage.is-tall {
+  align-items: flex-start;
+}
+
 .artifact-caption {
   font-size: 13px;
   color: var(--ink-muted);

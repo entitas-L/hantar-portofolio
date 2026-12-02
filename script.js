@@ -326,15 +326,30 @@
 
     let baseW = 0;
     let baseH = 0;
+    let maxZoom = 5;
+    let isTallDoc = false;
 
     const computeBaseSize = () => {
       const natW = lightboxImg.naturalWidth || 1000;
       const natH = lightboxImg.naturalHeight || 700;
       const maxW = Math.max(240, lightboxStage.clientWidth * 0.94);
       const maxH = Math.max(240, lightboxStage.clientHeight * 0.94);
-      const fit = Math.min(maxW / natW, maxH / natH, 1);
-      baseW = natW * fit;
-      baseH = natH * fit;
+      const activeTrigger = triggers[activeIndex];
+      isTallDoc = (activeTrigger && activeTrigger.dataset.lightboxMode === "tall") || natH > natW * 2;
+      lightboxStage.classList.toggle("is-tall", isTallDoc);
+
+      if (isTallDoc) {
+        // Fit ultra-tall posters (like Sitemap & IA) to viewport width so text is readable immediately
+        const fitW = Math.min(maxW / natW, 1);
+        baseW = natW * fitW;
+        baseH = natH * fitW;
+        maxZoom = Math.max(6, Math.ceil((natW * 2) / Math.max(1, baseW)));
+      } else {
+        const fit = Math.min(maxW / natW, maxH / natH, 1);
+        baseW = natW * fit;
+        baseH = natH * fit;
+        maxZoom = Math.max(5, Math.ceil((natW * 1.5) / Math.max(1, baseW)));
+      }
     };
 
     const applyTransform = () => {
@@ -355,8 +370,8 @@
     };
 
     const zoomBy = (factor) => {
-      zoom = Math.min(5, Math.max(0.5, zoom * factor));
-      if (zoom <= 1.01) {
+      zoom = Math.min(maxZoom, Math.max(0.4, zoom * factor));
+      if (!isTallDoc && zoom <= 1.01) {
         panX = 0;
         panY = 0;
       }
