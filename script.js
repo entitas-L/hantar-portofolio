@@ -21,12 +21,13 @@
     syncThemeLabel();
   }
 
-  // Lenis Smooth Scroll (graceful fallback if offline)
+  // Lenis Smooth Scroll (trackpad-friendly lerp, graceful fallback if offline)
   if (!prefersReducedMotion && typeof window.Lenis === "function") {
     const lenis = new window.Lenis({
-      duration: 1.05,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      lerp: 0.12,
       smoothWheel: true,
+      wheelMultiplier: 1,
+      syncTouch: false,
     });
 
     const raf = (time) => {
@@ -43,6 +44,19 @@
           if (target) {
             e.preventDefault();
             lenis.scrollTo(target, { offset: -52 });
+          }
+        }
+      });
+    });
+  } else {
+    document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+      anchor.addEventListener("click", (e) => {
+        const href = anchor.getAttribute("href");
+        if (href && href.length > 1) {
+          const target = document.querySelector(href);
+          if (target) {
+            e.preventDefault();
+            target.scrollIntoView({ behavior: prefersReducedMotion ? "auto" : "smooth" });
           }
         }
       });
