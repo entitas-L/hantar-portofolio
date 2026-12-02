@@ -233,12 +233,53 @@
               <figcaption class="artifact-caption"><strong>3.3 User Journey Map:</strong> Mengungkap kebiasaan pengguna yang mengabaikan banner beranda dan langsung menuju kolom pencarian serta status pesanan.</figcaption>
             </figure>
 
-            <figure class="artifact-card" style="margin:0;">
-              <button class="artifact-btn" type="button" data-lightbox="assets/dt-competitor.png" data-caption="Competitive Analysis — Perbandingan layanan pesan-antar makanan (ShopeeFood, GoFood, WhatsApp warung) untuk mencari peluang diferensiasi.">
-                <img src="assets/dt-competitor.png" alt="Competitive Analysis aplikasi pesan makanan">
-              </button>
-              <figcaption class="artifact-caption"><strong>3.4 Competitive Analysis:</strong> Menemukan celah diferensiasi: beranda lebih tenang/rapi, potongan voucher transparan, dan rekap anggaran makan.</figcaption>
-            </figure>
+            <div class="artifact-card">
+              <p class="phase-card-tag" style="margin:0;">3.4 COMPETITIVE ANALYSIS</p>
+              <div class="revision-table-wrap" style="margin-top:0;">
+                <table class="revision-table" style="font-size:12px;">
+                  <thead>
+                    <tr>
+                      <th>ASPEK</th>
+                      <th>SHOPEEFOOD</th>
+                      <th>GOFOOD</th>
+                      <th>WA WARUNG</th>
+                      <th>HANTAR</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><strong>Beranda</strong></td>
+                      <td>Ramai promo</td>
+                      <td>Cukup rapi</td>
+                      <td>Tanpa katalog</td>
+                      <td><strong>Rapi &amp; fokus</strong></td>
+                    </tr>
+                    <tr>
+                      <td><strong>Tracking</strong></td>
+                      <td>Ada (kadang lag)</td>
+                      <td>Baik</td>
+                      <td>Manual chat</td>
+                      <td><strong>Peta + Quick Chat</strong></td>
+                    </tr>
+                    <tr>
+                      <td><strong>Voucher</strong></td>
+                      <td>Banyak (ribet klaim)</td>
+                      <td>Jelas</td>
+                      <td>Tanpa ongkir</td>
+                      <td><strong>Transparan</strong></td>
+                    </tr>
+                    <tr>
+                      <td><strong>Rekap Budget</strong></td>
+                      <td>Tidak ada</td>
+                      <td>Tidak ada</td>
+                      <td>Tidak ada</td>
+                      <td><strong>Ada (Tab Utama)</strong></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <p class="artifact-caption"><strong>3.4 Competitive Analysis:</strong> Menunjukkan celah diferensiasi utama Hantar dibanding kompetitor: beranda lebih tenang/rapi, potongan voucher transparan, dan fitur Rekap Pengeluaran.</p>
+            </div>
           </div>
 
           <figure class="logo-specimen" data-reveal="left" style="margin-bottom: 24px;">
@@ -885,10 +926,14 @@
 
   <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Pratinjau gambar">
     <div class="lightbox-inner">
-      <img class="lightbox-img" id="lightbox-img" src="" alt="">
+      <div class="lightbox-stage" id="lightbox-stage">
+        <img class="lightbox-img" id="lightbox-img" src="" alt="">
+      </div>
       <div class="lightbox-bar">
         <span id="lightbox-caption"></span>
         <div class="lightbox-btns">
+          <button class="lightbox-btn" type="button" id="lightbox-zoom">ZOOM 200%</button>
+          <a class="lightbox-btn" id="lightbox-raw" href="#" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">BUKA ASLI</a>
           <button class="lightbox-btn" type="button" id="lightbox-prev">PREV</button>
           <button class="lightbox-btn" type="button" id="lightbox-next">NEXT</button>
           <button class="lightbox-btn" type="button" id="lightbox-close">ESC / TUTUP</button>

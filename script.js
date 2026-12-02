@@ -295,11 +295,14 @@
     }
   }
 
-  // Lightbox Inspector
+  // Lightbox Inspector (with 200% zoom + open original in new tab)
   const triggers = Array.from(document.querySelectorAll("[data-lightbox]"));
   const lightbox = document.getElementById("lightbox");
+  const lightboxStage = document.getElementById("lightbox-stage");
   const lightboxImg = document.getElementById("lightbox-img");
   const lightboxCaption = document.getElementById("lightbox-caption");
+  const btnZoom = document.getElementById("lightbox-zoom");
+  const linkRaw = document.getElementById("lightbox-raw");
   const btnPrev = document.getElementById("lightbox-prev");
   const btnNext = document.getElementById("lightbox-next");
   const btnClose = document.getElementById("lightbox-close");
@@ -310,13 +313,26 @@
     let activeIndex = 0;
     let lastFocused = null;
 
+    const setZoom = (zoomed) => {
+      if (!lightboxStage || !btnZoom) return;
+      lightboxStage.classList.toggle("is-zoomed", zoomed);
+      btnZoom.textContent = zoomed ? "FIT LAYAR" : "ZOOM 200%";
+      if (!zoomed) {
+        lightboxStage.scrollTop = 0;
+        lightboxStage.scrollLeft = 0;
+      }
+    };
+
     const renderLightbox = (index) => {
       activeIndex = (index + triggers.length) % triggers.length;
       const el = triggers[activeIndex];
       const img = el.querySelector("img");
-      lightboxImg.src = el.dataset.lightbox || "";
+      const src = el.dataset.lightbox || "";
+      lightboxImg.src = src;
       lightboxImg.alt = img ? img.alt : "Pratinjau";
       lightboxCaption.textContent = el.dataset.caption || "";
+      if (linkRaw) linkRaw.href = src;
+      setZoom(false);
     };
 
     const openLightbox = (index) => {
@@ -330,12 +346,17 @@
     openLightboxByIndex = openLightbox;
 
     const closeLightbox = () => {
+      setZoom(false);
       lightbox.hidden = true;
       document.body.style.overflow = "";
       if (lastFocused && typeof lastFocused.focus === "function") lastFocused.focus();
     };
 
     triggers.forEach((el, idx) => el.addEventListener("click", () => openLightbox(idx)));
+    if (btnZoom && lightboxStage) {
+      btnZoom.addEventListener("click", () => setZoom(!lightboxStage.classList.contains("is-zoomed")));
+      lightboxImg.addEventListener("click", () => setZoom(!lightboxStage.classList.contains("is-zoomed")));
+    }
     if (btnPrev) btnPrev.addEventListener("click", () => renderLightbox(activeIndex - 1));
     if (btnNext) btnNext.addEventListener("click", () => renderLightbox(activeIndex + 1));
     if (btnClose) btnClose.addEventListener("click", closeLightbox);
@@ -365,7 +386,7 @@
       "<strong>10. LIVE TRACKING</strong>",
       "<strong>13. REKAP PENGELUARAN</strong>",
     ];
-    const lightboxMap = [13, 14, 16, 17];
+    const lightboxMap = [12, 13, 15, 16];
     let activeStep = 0;
 
     const setStep = (idx) => {
