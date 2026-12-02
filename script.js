@@ -965,4 +965,25 @@
       revealGroups.forEach((g) => groupObserver.observe(g));
     }
   }
+
+  // Directional Scroll Reveals (Left / Right)
+  const dirReveals = Array.from(document.querySelectorAll("[data-reveal]"));
+  if (dirReveals.length > 0) {
+    if (prefersReducedMotion || !("IntersectionObserver" in window)) {
+      dirReveals.forEach((el) => el.classList.add("is-visible"));
+    } else {
+      const dirObserver = new IntersectionObserver(
+        (entries, obs) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-visible");
+              obs.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.14 }
+      );
+      dirReveals.forEach((el) => dirObserver.observe(el));
+    }
+  }
 })();
