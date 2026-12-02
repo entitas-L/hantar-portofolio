@@ -1021,14 +1021,13 @@ button {
 }
 
 .lightbox-img {
-  max-height: 74vh;
-  max-width: 96%;
   width: auto;
   height: auto;
+  max-width: none;
+  max-height: none;
   background: #FFFFFF;
-  transform-origin: center center;
-  will-change: transform;
   pointer-events: none;
+  image-rendering: auto;
 }
 
 .lightbox-zoom-readout {

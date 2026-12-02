@@ -324,8 +324,25 @@
     let dragStartX = 0;
     let dragStartY = 0;
 
+    let baseW = 0;
+    let baseH = 0;
+
+    const computeBaseSize = () => {
+      const natW = lightboxImg.naturalWidth || 1000;
+      const natH = lightboxImg.naturalHeight || 700;
+      const maxW = Math.max(240, lightboxStage.clientWidth * 0.94);
+      const maxH = Math.max(240, lightboxStage.clientHeight * 0.94);
+      const fit = Math.min(maxW / natW, maxH / natH, 1);
+      baseW = natW * fit;
+      baseH = natH * fit;
+    };
+
     const applyTransform = () => {
-      lightboxImg.style.transform = `translate3d(${panX.toFixed(1)}px, ${panY.toFixed(1)}px, 0) scale(${zoom.toFixed(3)})`;
+      if (baseW > 0 && baseH > 0) {
+        lightboxImg.style.width = `${Math.round(baseW * zoom)}px`;
+        lightboxImg.style.height = `${Math.round(baseH * zoom)}px`;
+      }
+      lightboxImg.style.transform = `translate3d(${panX.toFixed(1)}px, ${panY.toFixed(1)}px, 0)`;
       if (zoomPctEl) zoomPctEl.textContent = `${Math.round(zoom * 100)}%`;
     };
 
@@ -333,6 +350,7 @@
       zoom = 1;
       panX = 0;
       panY = 0;
+      computeBaseSize();
       applyTransform();
     };
 
@@ -350,19 +368,24 @@
       const el = triggers[activeIndex];
       const img = el.querySelector("img");
       const src = el.dataset.lightbox || "";
+      lightboxImg.onload = () => {
+        resetView();
+      };
       lightboxImg.src = src;
       lightboxImg.alt = img ? img.alt : "Pratinjau";
       lightboxCaption.textContent = el.dataset.caption || "";
       if (linkRaw) linkRaw.href = src;
-      resetView();
+      if (lightboxImg.complete && lightboxImg.naturalWidth > 0) {
+        resetView();
+      }
     };
 
     const openLightbox = (index) => {
       lastFocused = document.activeElement;
-      renderLightbox(index);
       lightbox.hidden = false;
       document.body.style.overflow = "hidden";
       if (lenisInstance) lenisInstance.stop();
+      renderLightbox(index);
       if (btnClose) btnClose.focus();
     };
 
