@@ -22,6 +22,7 @@
   }
 
   // Lenis Smooth Scroll (trackpad-friendly lerp, graceful fallback if offline)
+  let lenisInstance = null;
   if (!prefersReducedMotion && typeof window.Lenis === "function") {
     const lenis = new window.Lenis({
       lerp: 0.12,
@@ -29,6 +30,7 @@
       wheelMultiplier: 1,
       syncTouch: false,
     });
+    lenisInstance = lenis;
 
     const raf = (time) => {
       lenis.raf(time);
@@ -295,13 +297,16 @@
     }
   }
 
-  // Lightbox Inspector (with 200% zoom + open original in new tab)
+  // Lightbox Inspector (Figma-style Free Zoom 50%-500% + Drag-to-Pan)
   const triggers = Array.from(document.querySelectorAll("[data-lightbox]"));
   const lightbox = document.getElementById("lightbox");
   const lightboxStage = document.getElementById("lightbox-stage");
   const lightboxImg = document.getElementById("lightbox-img");
   const lightboxCaption = document.getElementById("lightbox-caption");
-  const btnZoom = document.getElementById("lightbox-zoom");
+  const btnZoomIn = document.getElementById("lightbox-zoom-in");
+  const btnZoomOut = document.getElementById("lightbox-zoom-out");
+  const btnZoomReset = document.getElementById("lightbox-reset");
+  const zoomPctEl = document.getElementById("lightbox-zoom-pct");
   const linkRaw = document.getElementById("lightbox-raw");
   const btnPrev = document.getElementById("lightbox-prev");
   const btnNext = document.getElementById("lightbox-next");
@@ -309,18 +314,35 @@
 
   let openLightboxByIndex = null;
 
-  if (lightbox && lightboxImg && lightboxCaption && triggers.length > 0) {
+  if (lightbox && lightboxStage && lightboxImg && lightboxCaption && triggers.length > 0) {
     let activeIndex = 0;
     let lastFocused = null;
+    let zoom = 1;
+    let panX = 0;
+    let panY = 0;
+    let isDragging = false;
+    let dragStartX = 0;
+    let dragStartY = 0;
 
-    const setZoom = (zoomed) => {
-      if (!lightboxStage || !btnZoom) return;
-      lightboxStage.classList.toggle("is-zoomed", zoomed);
-      btnZoom.textContent = zoomed ? "FIT LAYAR" : "ZOOM 200%";
-      if (!zoomed) {
-        lightboxStage.scrollTop = 0;
-        lightboxStage.scrollLeft = 0;
+    const applyTransform = () => {
+      lightboxImg.style.transform = `translate3d(${panX.toFixed(1)}px, ${panY.toFixed(1)}px, 0) scale(${zoom.toFixed(3)})`;
+      if (zoomPctEl) zoomPctEl.textContent = `${Math.round(zoom * 100)}%`;
+    };
+
+    const resetView = () => {
+      zoom = 1;
+      panX = 0;
+      panY = 0;
+      applyTransform();
+    };
+
+    const zoomBy = (factor) => {
+      zoom = Math.min(5, Math.max(0.5, zoom * factor));
+      if (zoom <= 1.01) {
+        panX = 0;
+        panY = 0;
       }
+      applyTransform();
     };
 
     const renderLightbox = (index) => {
@@ -332,7 +354,7 @@
       lightboxImg.alt = img ? img.alt : "Pratinjau";
       lightboxCaption.textContent = el.dataset.caption || "";
       if (linkRaw) linkRaw.href = src;
-      setZoom(false);
+      resetView();
     };
 
     const openLightbox = (index) => {
@@ -340,26 +362,72 @@
       renderLightbox(index);
       lightbox.hidden = false;
       document.body.style.overflow = "hidden";
+      if (lenisInstance) lenisInstance.stop();
       if (btnClose) btnClose.focus();
     };
 
     openLightboxByIndex = openLightbox;
 
     const closeLightbox = () => {
-      setZoom(false);
+      resetView();
       lightbox.hidden = true;
       document.body.style.overflow = "";
+      if (lenisInstance) lenisInstance.start();
       if (lastFocused && typeof lastFocused.focus === "function") lastFocused.focus();
     };
 
     triggers.forEach((el, idx) => el.addEventListener("click", () => openLightbox(idx)));
-    if (btnZoom && lightboxStage) {
-      btnZoom.addEventListener("click", () => setZoom(!lightboxStage.classList.contains("is-zoomed")));
-      lightboxImg.addEventListener("click", () => setZoom(!lightboxStage.classList.contains("is-zoomed")));
-    }
+    if (btnZoomIn) btnZoomIn.addEventListener("click", () => zoomBy(1.3));
+    if (btnZoomOut) btnZoomOut.addEventListener("click", () => zoomBy(1 / 1.3));
+    if (btnZoomReset) btnZoomReset.addEventListener("click", resetView);
     if (btnPrev) btnPrev.addEventListener("click", () => renderLightbox(activeIndex - 1));
     if (btnNext) btnNext.addEventListener("click", () => renderLightbox(activeIndex + 1));
     if (btnClose) btnClose.addEventListener("click", closeLightbox);
+
+    // Smooth wheel / trackpad pinch zoom inside Lightbox
+    lightboxStage.addEventListener(
+      "wheel",
+      (e) => {
+        e.preventDefault();
+        const factor = e.deltaY < 0 ? 1.14 : 1 / 1.14;
+        zoomBy(factor);
+      },
+      { passive: false }
+    );
+
+    // Double-click toggles 100% <-> 220%
+    lightboxStage.addEventListener("dblclick", () => {
+      if (zoom > 1.2) {
+        resetView();
+      } else {
+        zoom = 2.2;
+        applyTransform();
+      }
+    });
+
+    // Click-and-drag pan (mouse + touch via Pointer Events)
+    lightboxStage.addEventListener("pointerdown", (e) => {
+      isDragging = true;
+      dragStartX = e.clientX - panX;
+      dragStartY = e.clientY - panY;
+      lightboxStage.classList.add("is-dragging");
+      lightboxStage.setPointerCapture(e.pointerId);
+    });
+
+    lightboxStage.addEventListener("pointermove", (e) => {
+      if (!isDragging) return;
+      panX = e.clientX - dragStartX;
+      panY = e.clientY - dragStartY;
+      applyTransform();
+    });
+
+    const endDrag = () => {
+      isDragging = false;
+      lightboxStage.classList.remove("is-dragging");
+    };
+
+    lightboxStage.addEventListener("pointerup", endDrag);
+    lightboxStage.addEventListener("pointercancel", endDrag);
 
     lightbox.addEventListener("click", (e) => {
       if (e.target === lightbox) closeLightbox();
