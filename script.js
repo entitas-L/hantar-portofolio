@@ -365,7 +365,7 @@
       "<strong>10. LIVE TRACKING</strong>",
       "<strong>13. REKAP PENGELUARAN</strong>",
     ];
-    const lightboxMap = [0, 1, 3, 4];
+    const lightboxMap = [5, 6, 8, 9];
     let activeStep = 0;
 
     const setStep = (idx) => {

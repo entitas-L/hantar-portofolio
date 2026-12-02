@@ -1914,3 +1914,198 @@ button {
     filter: none;
   }
 }
+
+/* ==========================================================================
+   UAS Design Thinking Documentation Blocks (01 Profil -> 07 Refleksi)
+   ========================================================================== */
+
+.profile-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+  margin-bottom: 24px;
+}
+
+.profile-cell {
+  background: var(--bg-elevated);
+  padding: 20px 22px;
+}
+
+.profile-label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-dim);
+  margin: 0 0 6px;
+}
+
+.profile-value {
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--ink);
+  margin: 0;
+}
+
+.phase-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+  margin-bottom: 24px;
+}
+
+.phase-card {
+  background: var(--bg-elevated);
+  padding: 26px 24px;
+}
+
+.phase-card-tag {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--accent);
+  margin: 0 0 10px;
+}
+
+.phase-card h3 {
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 700;
+  margin: 0 0 10px;
+}
+
+.phase-card p,
+.phase-card li {
+  font-size: 14px;
+  color: var(--ink-muted);
+  margin: 0 0 8px;
+}
+
+.phase-card ul {
+  margin: 0;
+  padding-left: 18px;
+}
+
+.phase-link-note {
+  margin-top: 16px;
+  padding: 14px 18px;
+  border-left: 3px solid var(--accent);
+  background: var(--accent-soft);
+  font-size: 14px;
+  color: var(--ink);
+}
+
+.todo-banner {
+  margin-top: 18px;
+  padding: 14px 18px;
+  border: 1px dashed var(--accent-warm);
+  background: var(--accent-warm-soft);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--ink);
+}
+
+.artifact-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+  margin-bottom: 32px;
+}
+
+.artifact-card {
+  background: var(--bg-elevated);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.artifact-btn {
+  display: block;
+  width: 100%;
+  padding: 10px;
+  background: #FFFFFF;
+  border: 1px solid var(--line);
+  cursor: zoom-in;
+  transition: border-color 150ms ease;
+}
+
+.artifact-btn:hover {
+  border-color: var(--accent);
+}
+
+.artifact-btn img {
+  width: 100%;
+  height: 240px;
+  object-fit: cover;
+  object-position: top center;
+}
+
+.artifact-caption {
+  font-size: 13px;
+  color: var(--ink-muted);
+  margin: 0;
+}
+
+.artifact-caption strong {
+  color: var(--ink);
+}
+
+.revision-table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  margin-top: 24px;
+}
+
+.revision-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  background: var(--bg-elevated);
+}
+
+.revision-table th,
+.revision-table td {
+  padding: 14px 16px;
+  text-align: left;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+
+.revision-table th {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-dim);
+  background: var(--bg);
+}
+
+.revision-table td {
+  color: var(--ink-muted);
+}
+
+.status-pill {
+  display: inline-block;
+  padding: 2px 8px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  border: 1px solid var(--accent);
+  color: var(--accent);
+}
+
+.status-pill--pending {
+  border-color: var(--accent-warm);
+  color: var(--accent-warm);
+}
+
+@media (max-width: 960px) {
+  .profile-grid,
+  .phase-grid,
+  .artifact-grid {
+    grid-template-columns: 1fr;
+  }
+}

@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>HANTAR — UI/UX Case Study &amp; Interactive Prototype</title>
-  <meta name="description" content="Studi kasus UI/UX dan prototipe interaktif Hantar: aplikasi pesan makanan harian dengan rekap pengeluaran.">
+  <title>HANTAR — Portofolio Proyek UAS UI/UX (Design Thinking)</title>
+  <meta name="description" content="Portofolio studi kasus UI/UX Hantar dengan metode Design Thinking (Empathize, Define, Ideate, Prototype, Test) — TRPL Politeknik Negeri Madiun.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Instrument+Serif:ital@1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
@@ -19,13 +19,15 @@
         <span class="brand-square">H</span>
         <span>HANTAR</span>
       </a>
-      <nav aria-label="Navigasi utama">
+      <nav aria-label="Navigasi fase Design Thinking">
         <ul class="nav-list">
-          <li><a href="#prototipe">PROTOTIPE</a></li>
-          <li><a href="#karya">KARYA</a></li>
-          <li><a href="#alur">ALUR HANTAR</a></li>
-          <li><a href="#audit">AUDIT</a></li>
-          <li><a href="#prinsip">PRINSIP</a></li>
+          <li><a href="#profil">01 PROFIL</a></li>
+          <li><a href="#empathize">02 EMPATHIZE</a></li>
+          <li><a href="#define">03 DEFINE</a></li>
+          <li><a href="#ideate">04 IDEATE</a></li>
+          <li><a href="#prototype">05 PROTOTYPE</a></li>
+          <li><a href="#test">06 TEST</a></li>
+          <li><a href="#refleksi">07 REFLEKSI</a></li>
         </ul>
       </nav>
     </div>
@@ -34,23 +36,25 @@
       <button class="theme-btn" type="button" id="theme-toggle" aria-label="Ganti tema gelap atau terang">
         <span id="theme-label">LIGHT</span>
       </button>
-      <a class="nav-cta" href="#kontak">KONTAK</a>
+      <a class="nav-cta" href="#prototipe">PROTOTIPE</a>
     </div>
   </header>
 
-  <aside class="ruler-rail" aria-label="Penggaris navigasi halaman">
+  <aside class="ruler-rail" aria-label="Penggaris navigasi fase Design Thinking">
     <div class="ruler-pct" id="ruler-pct"></div>
     <div class="ruler-track" id="ruler-track">
       <div class="ruler-ticks" aria-hidden="true"></div>
       <div class="ruler-indicator" id="ruler-indicator" aria-hidden="true"></div>
     </div>
-    <nav class="ruler-jumps" aria-label="Lompat ke bagian">
+    <nav class="ruler-jumps" aria-label="Lompat ke fase">
       <a href="#hero" data-jump="hero" class="is-active">00</a>
-      <a href="#karya" data-jump="karya">01</a>
-      <a href="#alur" data-jump="alur">02</a>
-      <a href="#audit" data-jump="audit">03</a>
-      <a href="#prinsip" data-jump="prinsip">04</a>
-      <a href="#kontak" data-jump="kontak">05</a>
+      <a href="#profil" data-jump="profil">01</a>
+      <a href="#empathize" data-jump="empathize">02</a>
+      <a href="#define" data-jump="define">03</a>
+      <a href="#ideate" data-jump="ideate">04</a>
+      <a href="#prototype" data-jump="prototype">05</a>
+      <a href="#test" data-jump="test">06</a>
+      <a href="#refleksi" data-jump="refleksi">07</a>
     </nav>
   </aside>
 
@@ -60,259 +64,75 @@
       <div class="hero-vignette" aria-hidden="true"></div>
 
       <div class="hero-content crosshair-box">
-        <p class="hero-tag hero-anim" style="--d: 40ms;">UI/UX CASE STUDY · FOOD DELIVERY &amp; EXPENSE TRACKER</p>
+        <p class="hero-tag hero-anim" style="--d: 40ms;">PROYEK UAS PERANCANGAN UI/UX · TRPL POLITEKNIK NEGERI MADIUN</p>
         <h1 class="hero-wordmark" aria-label="HANTAR">
           <span class="hero-char" style="--i:0;" aria-hidden="true">H</span><span class="hero-char" style="--i:1;" aria-hidden="true">A</span><span class="hero-char" style="--i:2;" aria-hidden="true">N</span><span class="hero-char" style="--i:3;" aria-hidden="true">T</span><span class="hero-char" style="--i:4;" aria-hidden="true">A</span><span class="hero-char" style="--i:5;" aria-hidden="true">R</span>
         </h1>
         <p class="hero-headline hero-anim" style="--d: 420ms;">Pesan makanan harian dengan <em>presisi.</em></p>
         <p class="hero-sub hero-anim" style="--d: 520ms;">
-          Merancang alur aplikasi mobile dari wireflow, sistem komponen, hingga audit keterbacaan WCAG—dimulai dari tugas utama pengguna.
+          Studi kasus perancangan prototipe aplikasi pemesanan makanan dan rekap pengeluaran berbasis metode <strong>Design Thinking</strong>—dari pemahaman pengguna hingga evaluasi aksesibilitas dan iterasi.
         </p>
         <div class="btn-row hero-anim" style="--d: 620ms;">
           <a class="btn-solid" href="#prototipe">COBA PROTOTIPE INTERAKTIF</a>
-          <a class="btn-outline" href="#karya">LIHAT 6 LAYAR INTI</a>
+          <a class="btn-outline" href="#profil">MULAI DARI PROFIL PROYEK</a>
         </div>
         <div class="hero-meta hero-anim" style="--d: 720ms;">
-          <span>STUDI KASUS: HANTAR</span>
+          <span>LEO RHAMANATA ADRIO · 254311012</span>
+          <span>5 FASE DESIGN THINKING</span>
           <span>21 LAYAR + 2 OVERLAY</span>
-          <span>FIGCRAFT + WCAG AUDIT</span>
         </div>
       </div>
     </section>
 
     <div class="rail">
-      <section id="prototipe">
+      <!-- =================================================================
+           01. PROFIL PROYEK
+           ================================================================= -->
+      <section id="profil">
         <div class="section-bar">
-          <span class="section-bar-left"><span class="section-bar-num">00 /</span> PROTOTIPE INTERAKTIF</span>
-          <span class="section-bar-right">LIVE CLICKABLE DEMO · 11 LAYAR HANTAR</span>
+          <span class="section-bar-left"><span class="section-bar-num">01 /</span> PROFIL PROYEK</span>
+          <span class="section-bar-right">IDENTITAS · TARGET PENGGUNA · TUJUAN</span>
         </div>
 
         <div class="block">
           <div class="block-head">
-            <h2 class="block-title" data-reveal="left">Coba langsung di <em>sini.</em></h2>
+            <h2 class="block-title" data-reveal="left">Profil proyek &amp; <em>identitas.</em></h2>
             <p class="block-lead" data-reveal="right" style="--reveal-d: 100ms;">
-              Klik tombol atau tab di dalam layar HP di samping—dari Beranda, pilih restoran, masuk Keranjang, pakai Voucher, bayar, hingga Live Tracking dan Rekap Pengeluaran.
+              Disusun sebagai tugas Proyek UAS mata kuliah Perancangan UI/UX, Program Studi Teknologi Rekayasa Perangkat Lunak, Jurusan Teknik, Politeknik Negeri Madiun.
             </p>
           </div>
 
-          <div class="proto-modes" role="tablist" aria-label="Mode prototipe">
-            <button class="proto-mode-btn" type="button" role="tab" id="mode-local" aria-selected="true" aria-controls="panel-local">PROTOTIPE LOKAL (11 LAYAR)</button>
-            <button class="proto-mode-btn" type="button" role="tab" id="mode-live" aria-selected="false" aria-controls="panel-live">LIVE MINI-DEMO</button>
-            <button class="proto-mode-btn" type="button" role="tab" id="mode-figma" aria-selected="false" aria-controls="panel-figma">FIGMA EMBED (IFRAME)</button>
-          </div>
-
-          <div class="proto-grid crosshair-box" id="panel-local" role="tabpanel" aria-labelledby="mode-local" data-prototype>
-            <div class="proto-inspector" data-reveal="left">
-              <div>
-                <div class="proto-status">
-                  <span class="proto-status-screen" id="proto-code">01 / BERANDA</span>
-                  <span id="proto-history-count">STEP 1</span>
-                </div>
-                <h3 class="proto-screen-title" id="proto-title">Beranda Hantar</h3>
-                <p class="proto-screen-hint" id="proto-hint">
-                  Klik kolom pencarian, kartu Restoran Padang Sederhana, mini bar pesanan aktif, atau tab navigasi di bawah.
-                </p>
-
-                <p class="proto-jump-label">LOMPAT LANGSUNG KE LAYAR:</p>
-                <div class="proto-jumps" id="proto-jumps">
-                  <button class="proto-jump-btn is-active" type="button" data-proto-go="home">01 · Beranda</button>
-                  <button class="proto-jump-btn" type="button" data-proto-go="resto">03 · Detail Resto</button>
-                  <button class="proto-jump-btn" type="button" data-proto-go="cart">04 · Keranjang</button>
-                  <button class="proto-jump-btn" type="button" data-proto-go="checkout">05 · Checkout</button>
-                  <button class="proto-jump-btn" type="button" data-proto-go="tracking">10 · Live Tracking</button>
-                  <button class="proto-jump-btn" type="button" data-proto-go="rekap">13 · Rekap Budget</button>
-                </div>
-              </div>
-
-              <div class="proto-controls">
-                <button class="proto-ctrl-btn" type="button" id="proto-back">KEMBALI</button>
-                <button class="proto-ctrl-btn" type="button" id="proto-reset">RESET KE BERANDA</button>
-                <button class="proto-ctrl-btn" type="button" id="proto-hints-toggle" aria-pressed="true">HOTSPOT: ON</button>
-              </div>
+          <div class="profile-grid crosshair-box" data-reveal-group>
+            <div class="profile-cell">
+              <p class="profile-label">NAMA MAHASISWA</p>
+              <p class="profile-value">Leo Rhamanata Adrio</p>
             </div>
-
-            <div class="proto-stage" data-reveal="right" style="--reveal-d: 100ms;">
-              <div class="proto-device show-hints" id="proto-device">
-                <img id="proto-img" src="assets/hantar-home.png" alt="Prototipe interaktif Hantar — Beranda">
-                <div class="proto-hotspots" id="proto-hotspots" aria-label="Area klik prototipe"></div>
-              </div>
+            <div class="profile-cell">
+              <p class="profile-label">NIM / KELAS</p>
+              <p class="profile-value">254311012 · TRPL 3A</p>
+            </div>
+            <div class="profile-cell">
+              <p class="profile-label">DOSEN PENGAMPU</p>
+              <p class="profile-value">Rahmania Kumalasari, S.Kom., M.Kom.</p>
+            </div>
+            <div class="profile-cell">
+              <p class="profile-label">JUDUL PROYEK</p>
+              <p class="profile-value">Hantar — Pesan Makanan &amp; Rekap Pengeluaran</p>
             </div>
           </div>
 
-          <div class="live-demo-grid crosshair-box" id="panel-live" role="tabpanel" aria-labelledby="mode-live" hidden>
-            <div class="proto-inspector">
-              <div>
-                <div class="proto-status">
-                  <span class="proto-status-screen">LIVE STATE ENGINE</span>
-                  <span id="live-order-count">0 TRANSAKSI BARU</span>
-                </div>
-                <h3 class="proto-screen-title">Simulasi Checkout → Rekap Budget</h3>
-                <p class="proto-screen-hint">
-                  Ubah jumlah item, pilih voucher (dengan validasi minimal belanja asli), lalu klik <strong>Bayar Sekarang</strong> untuk melihat Rekap Pengeluaran &amp; grafik mingguan berubah secara real-time.
-                </p>
-
-                <div class="live-state-box" aria-live="polite">
-                  <div class="live-state-row">
-                    <span>subtotal</span>
-                    <span class="live-state-val" id="state-subtotal">Rp 68.000</span>
-                  </div>
-                  <div class="live-state-row">
-                    <span>voucher</span>
-                    <span class="live-state-val" id="state-voucher">ongkir_10k (-Rp 10.000)</span>
-                  </div>
-                  <div class="live-state-row">
-                    <span>total_bayar</span>
-                    <span class="live-state-val" id="state-total">Rp 72.000</span>
-                  </div>
-                  <div class="live-state-row">
-                    <span>budget_mingguan</span>
-                    <span class="live-state-val" id="state-budget">Rp 384.500 / Rp 600.000</span>
-                  </div>
-                </div>
-              </div>
-
-              <div class="proto-controls">
-                <button class="proto-ctrl-btn" type="button" id="live-go-checkout">LAYAR CHECKOUT</button>
-                <button class="proto-ctrl-btn" type="button" id="live-go-rekap">LAYAR REKAP</button>
-                <button class="proto-ctrl-btn" type="button" id="live-reset">RESET SIMULASI</button>
-              </div>
+          <div class="phase-grid crosshair-box" data-reveal-group>
+            <div class="phase-card">
+              <p class="phase-card-tag">PRODUK &amp; PENGGUNA SASARAN</p>
+              <h3>Apa yang dirancang dan untuk siapa</h3>
+              <p><strong>Produk:</strong> Aplikasi mobile pemesanan makanan harian yang menggabungkan alur belanja cepat (eksplorasi, keranjang, voucher, Virtual Account, live tracking, chat driver) dengan fitur <strong>Rekap Pengeluaran</strong> mingguan dan bulanan.</p>
+              <p><strong>Pengguna Sasaran:</strong> Mahasiswa dan pekerja muda (usia 18–30 tahun) yang rutin memesan makanan secara daring namun ingin tetap mengontrol pengeluaran makan bulanan.</p>
             </div>
-
-            <div class="proto-stage">
-              <div class="mini-phone" id="mini-phone">
-                <div class="mini-topbar">
-                  <span class="mini-topbar-title" id="mini-topbar-title">Keranjang &amp; Checkout</span>
-                  <div class="mini-view-tabs">
-                    <button class="mini-view-btn is-active" type="button" data-mini-view="checkout">Checkout</button>
-                    <button class="mini-view-btn" type="button" data-mini-view="rekap">Rekap</button>
-                  </div>
-                </div>
-
-                <div class="mini-body" id="mini-view-checkout">
-                  <div class="mini-card">
-                    <p class="mini-resto">Restoran Padang Sederhana Bintaro</p>
-
-                    <div class="mini-item">
-                      <div>
-                        <p class="mini-item-name">Ayam Geprek Sambal Korek</p>
-                        <p class="mini-item-price">Rp 26.000</p>
-                      </div>
-                      <div class="mini-stepper">
-                        <button class="mini-step-btn" type="button" data-item="geprek" data-delta="-1" aria-label="Kurangi Ayam Geprek">−</button>
-                        <span class="mini-qty" id="qty-geprek">2</span>
-                        <button class="mini-step-btn" type="button" data-item="geprek" data-delta="1" aria-label="Tambah Ayam Geprek">+</button>
-                      </div>
-                    </div>
-
-                    <div class="mini-item">
-                      <div>
-                        <p class="mini-item-name">Es Teh Manis Jumbo</p>
-                        <p class="mini-item-price">Rp 8.000</p>
-                      </div>
-                      <div class="mini-stepper">
-                        <button class="mini-step-btn" type="button" data-item="esteh" data-delta="-1" aria-label="Kurangi Es Teh">−</button>
-                        <span class="mini-qty" id="qty-esteh">2</span>
-                        <button class="mini-step-btn" type="button" data-item="esteh" data-delta="1" aria-label="Tambah Es Teh">+</button>
-                      </div>
-                    </div>
-                  </div>
-
-                  <div class="mini-card">
-                    <div class="mini-toggle-row">
-                      <span>Sendok &amp; Garpu Plastik</span>
-                      <button class="mini-switch" type="button" role="switch" id="mini-cutlery" aria-checked="true" aria-label="Sendok dan garpu plastik">
-                        <span class="mini-switch-knob"></span>
-                      </button>
-                    </div>
-                  </div>
-
-                  <div class="mini-card">
-                    <div class="mini-vouchers">
-                      <button class="mini-voucher-btn is-active" type="button" data-voucher="ongkir">
-                        <span>Diskon Ongkir Rp 10.000</span>
-                        <span>Min. 40rb</span>
-                      </button>
-                      <button class="mini-voucher-btn" type="button" data-voucher="diskon30">
-                        <span>Diskon 30% (Maks. 25rb)</span>
-                        <span>Min. 60rb</span>
-                      </button>
-                      <button class="mini-voucher-btn" type="button" data-voucher="none">
-                        <span>Tanpa Voucher</span>
-                        <span>Rp 0</span>
-                      </button>
-                    </div>
-                  </div>
-
-                  <p class="mini-empty-note" id="mini-empty-note" hidden>Keranjang kosong. Tambahkan minimal 1 menu untuk melanjutkan.</p>
-
-                  <div class="mini-card">
-                    <div class="mini-summary-row">
-                      <span>Subtotal</span>
-                      <span id="mini-subtotal">Rp 68.000</span>
-                    </div>
-                    <div class="mini-summary-row">
-                      <span>Ongkos Kirim (1.2 km)</span>
-                      <span id="mini-ongkir">Rp 12.000</span>
-                    </div>
-                    <div class="mini-summary-row mini-summary-row--discount">
-                      <span>Diskon Voucher</span>
-                      <span id="mini-discount">-Rp 10.000</span>
-                    </div>
-                    <div class="mini-summary-row">
-                      <span>Biaya Layanan</span>
-                      <span id="mini-fee">Rp 2.000</span>
-                    </div>
-                    <div class="mini-summary-total">
-                      <span>Total Pembayaran</span>
-                      <span id="mini-total">Rp 72.000</span>
-                    </div>
-                  </div>
-
-                  <button class="mini-pay-btn" type="button" id="mini-pay-btn">Bayar Sekarang · Rp 72.000</button>
-                </div>
-
-                <div class="mini-body" id="mini-view-rekap" hidden>
-                  <div class="mini-toast" id="mini-toast" hidden></div>
-
-                  <div class="mini-rekap-card">
-                    <p class="mini-rekap-lbl">Total Pengeluaran (Minggu Ini)</p>
-                    <p class="mini-rekap-val" id="mini-rekap-total">Rp 384.500</p>
-                    <div class="mini-progress-track">
-                      <div class="mini-progress-fill" id="mini-progress-fill" style="width: 64%;"></div>
-                    </div>
-                    <p class="mini-rekap-sub" id="mini-rekap-sub">Terpakai 64% dari anggaran Rp 600.000 (Status Aman)</p>
-                  </div>
-
-                  <div class="mini-card">
-                    <p class="mini-resto" style="margin-bottom: 4px;">Pengeluaran 7 Hari (Kamis = Hari Ini)</p>
-                    <div class="mini-chart">
-                      <div class="mini-bar-col"><div class="mini-bar" style="height: 36%;"></div><span class="mini-bar-day">Sen</span></div>
-                      <div class="mini-bar-col"><div class="mini-bar" style="height: 48%;"></div><span class="mini-bar-day">Sel</span></div>
-                      <div class="mini-bar-col"><div class="mini-bar" style="height: 32%;"></div><span class="mini-bar-day">Rab</span></div>
-                      <div class="mini-bar-col"><div class="mini-bar mini-bar--today" id="mini-bar-today" style="height: 62%;"></div><span class="mini-bar-day">Kam</span></div>
-                      <div class="mini-bar-col"><div class="mini-bar" style="height: 42%;"></div><span class="mini-bar-day">Jum</span></div>
-                      <div class="mini-bar-col"><div class="mini-bar" style="height: 54%;"></div><span class="mini-bar-day">Sab</span></div>
-                      <div class="mini-bar-col"><div class="mini-bar" style="height: 28%;"></div><span class="mini-bar-day">Min</span></div>
-                    </div>
-                  </div>
-
-                  <button class="mini-pay-btn" type="button" id="mini-order-again">+ Buat Pesanan Baru</button>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="figma-embed-box crosshair-box" id="panel-figma" role="tabpanel" aria-labelledby="mode-figma" hidden>
-            <form class="figma-bar" id="figma-embed-form">
-              <input class="figma-input" id="figma-url-input" type="url" placeholder="Tempel link Figma Prototype (https://www.figma.com/proto/...)" aria-label="Link Figma Prototype">
-              <button class="btn-solid" type="submit">MUAT EMBED</button>
-            </form>
-            <div class="figma-frame-wrap" id="figma-frame-wrap">
-              <div class="figma-empty" id="figma-empty">
-                <p><strong>File <code>Hantar-WireFlow.fig</code> sudah diekspor dari FigCraft.</strong></p>
-                <p>Impor file tersebut ke <code>figma.com</code>, klik <strong>Share → Copy link</strong> pada mode Prototype, lalu tempel URL-nya di kolom atas (atau isi permanen di <code>data-figma-url</code> pada <code>index.html</code>).</p>
-              </div>
-              <iframe id="figma-iframe" title="Figma Interactive Prototype — Hantar" hidden allowfullscreen></iframe>
+            <div class="phase-card">
+              <p class="phase-card-tag">MASALAH AWAL &amp; TUJUAN PERANCANGAN</p>
+              <h3>Kenapa Hantar dirancang</h3>
+              <p><strong>Masalah Awal:</strong> Pengguna sering merasa terhambat oleh alur checkout yang penuh distraksi promo/login wall, kurangnya transparansi status pengantaran, serta pengeluaran pesan makanan yang baru disadari membengkak di akhir bulan.</p>
+              <p><strong>Tujuan:</strong> Merancang antarmuka pemesanan yang langsung bisa dieksplorasi (*browse-first*), transparan pada rincian biaya, mudah dipantau saat pengantaran, dan terhubung langsung ke rekap anggaran makan.</p>
             </div>
           </div>
         </div>
@@ -320,136 +140,240 @@
 
       <div class="draw-rule" data-draw-rule></div>
 
-      <section id="karya">
+      <!-- =================================================================
+           02. EMPATHIZE
+           ================================================================= -->
+      <section id="empathize">
         <div class="section-bar">
-          <span class="section-bar-left"><span class="section-bar-num">01 /</span> KARYA PILIHAN</span>
-          <span class="section-bar-right">HANTAR · FOOD DELIVERY &amp; EXPENSE TRACKER</span>
+          <span class="section-bar-left"><span class="section-bar-num">02 /</span> EMPATHIZE</span>
+          <span class="section-bar-right">MEMAHAMI KEBUTUHAN &amp; KESULITAN PENGGUNA</span>
         </div>
 
         <div class="block">
           <div class="block-head">
-            <h2 class="block-title" data-reveal="left">Satu aplikasi. Dua tugas <em>inti.</em></h2>
+            <h2 class="block-title" data-reveal="left">Memahami <em>pengguna.</em></h2>
             <p class="block-lead" data-reveal="right" style="--reveal-d: 100ms;">
-              Hantar menggabungkan alur pesan-antar makanan yang cepat dengan rekap pengeluaran mingguan dan bulanan—dirancang di FigCraft lalu diaudit ulang hingga 0 error kontras.
+              Tahap ini menggali kebiasaan, hambatan, dan ekspektasi pengguna saat memesan makanan secara daring selama praktikum. Identitas seluruh responden disamarkan.
             </p>
           </div>
 
-          <div class="hairline-grid crosshair-box" data-reveal-group>
-            <article class="grid-cell">
-              <div class="cell-top">
-                <span>SCREEN 01</span>
-                <span class="cell-badge">BROWSE-FIRST</span>
-              </div>
-              <button class="cell-shot" type="button" data-lightbox="assets/hantar-home.png" data-caption="01. Beranda Hantar — Pola browse-first agar pengguna langsung melihat restoran tanpa login wall.">
-                <img src="assets/hantar-home.png" alt="Layar Beranda Hantar">
-              </button>
-              <h3 class="cell-title">01. Beranda</h3>
-              <p class="cell-desc">Akses langsung ke pencarian, kategori, restoran terdekat, dan mini bar pesanan aktif.</p>
-            </article>
+          <div class="phase-grid crosshair-box" data-reveal-group>
+            <div class="phase-card">
+              <p class="phase-card-tag">METODE &amp; PARTISIPAN (DISAMARKAN)</p>
+              <h3>Siapa yang dilibatkan &amp; bagaimana datanya digali</h3>
+              <ul>
+                <li><strong>Metode:</strong> Wawancara singkat semi-terstruktur dan observasi penggunaan aplikasi pesan makanan harian.</li>
+                <li><strong>Partisipan:</strong> Mahasiswa aktif dan pekerja muda yang memesan makanan online minimal 3 kali seminggu (identitas disamarkan menjadi <em>Responden A, B, C</em>).</li>
+                <li><strong>Fokus Observasi:</strong> Waktu mencari menu, hambatan saat menerapkan voucher/checkout, kebiasaan memantau driver, dan cara mengevaluasi pengeluaran makan.</li>
+              </ul>
+            </div>
 
-            <article class="grid-cell">
-              <div class="cell-top">
-                <span>SCREEN 05</span>
-                <span class="cell-badge">RP 72.000 EXACT</span>
-              </div>
-              <button class="cell-shot" type="button" data-lightbox="assets/hantar-checkout.png" data-caption="05. Konfirmasi Pesanan — Rincian harga konsisten dari keranjang hingga Virtual Account.">
-                <img src="assets/hantar-checkout.png" alt="Layar Konfirmasi Pesanan Hantar">
-              </button>
-              <h3 class="cell-title">05. Konfirmasi Pesanan</h3>
-              <p class="cell-desc">Transparansi biaya subtotal, ongkir, voucher, dan biaya layanan tanpa angka kejutan.</p>
-            </article>
+            <div class="phase-card">
+              <p class="phase-card-tag">TEMUAN UTAMA &amp; BUKTI OBSERVASI</p>
+              <h3>Kesulitan yang paling sering muncul</h3>
+              <ul>
+                <li><strong>Hambatan awal:</strong> Responden enggan mengisi form registrasi panjang sebelum melihat daftar restoran dan harga menu terlebih dahulu.</li>
+                <li><strong>Biaya tak terduga:</strong> Total pembayaran di akhir sering berbeda jauh dari ekspektasi karena ongkir, biaya layanan, dan syarat voucher tidak langsung terlihat.</li>
+                <li><strong>Pengeluaran tidak terkontrol:</strong> Responden tidak tahu sudah menghabiskan berapa rupiah untuk pesan makan dalam seminggu terakhir.</li>
+              </ul>
+            </div>
+          </div>
 
-            <article class="grid-cell">
-              <div class="cell-top">
-                <span>SCREEN 06</span>
-                <span class="cell-badge">WCAG 5.02:1</span>
-              </div>
-              <button class="cell-shot" type="button" data-lightbox="assets/hantar-voucher.png" data-caption="06. Pilih Voucher — Warna amber dan teks tanggal kedaluwarsa diperbaiki agar lolos kontras WCAG 4.5:1.">
-                <img src="assets/hantar-voucher.png" alt="Layar Pilih Voucher Hantar">
-              </button>
-              <h3 class="cell-title">06. Pilih Voucher</h3>
-              <p class="cell-desc">Aksen amber dipergelap ke #B45309 dan #92400E agar tombol dan masa berlaku terbaca jelas.</p>
-            </article>
+          <div class="phase-link-note">
+            <strong>Keterkaitan ke Fase Define:</strong> Tiga temuan utama di atas (hambatan login awal, ketidakjelasan total biaya, dan ketiadaan pantauan anggaran makan) dijadikan input utama untuk pengelompokan masalah dan penyusunan <em>Problem Statement</em> pada fase <strong>03 / Define</strong>.
+          </div>
 
-            <article class="grid-cell">
-              <div class="cell-top">
-                <span>SCREEN 10</span>
-                <span class="cell-badge">LIVE GPS</span>
-              </div>
-              <button class="cell-shot" type="button" data-lightbox="assets/hantar-tracking.png" data-caption="10. Live Tracking — Peta posisi driver, 4 tahap pesanan, dan tombol chat langsung.">
-                <img src="assets/hantar-tracking.png" alt="Layar Live Tracking Hantar">
-              </button>
-              <h3 class="cell-title">10. Live Tracking</h3>
-              <p class="cell-desc">Posisi driver, estimasi tiba, dan akses chat disatukan agar status pesanan selalu jelas.</p>
-            </article>
-
-            <article class="grid-cell">
-              <div class="cell-top">
-                <span>SCREEN 13</span>
-                <span class="cell-badge">BUDGET TRACKER</span>
-              </div>
-              <button class="cell-shot" type="button" data-lightbox="assets/hantar-rekap.png" data-caption="13. Rekap Pengeluaran — Ringkasan anggaran mingguan, grafik 7 hari, dan kategori belanja.">
-                <img src="assets/hantar-rekap.png" alt="Layar Rekap Pengeluaran Hantar">
-              </button>
-              <h3 class="cell-title">13. Rekap Pengeluaran</h3>
-              <p class="cell-desc">Grafik pengeluaran harian dan persentase batas anggaran makan langsung di tab utama.</p>
-            </article>
-
-            <article class="grid-cell">
-              <div class="cell-top">
-                <span>SCREEN 19</span>
-                <span class="cell-badge">OTP FLOW FIX</span>
-              </div>
-              <button class="cell-shot" type="button" data-lightbox="assets/hantar-register.png" data-caption="19. Halaman Registrasi — Input OTP dipisahkan ke langkah berikutnya setelah kirim nomor HP.">
-                <img src="assets/hantar-register.png" alt="Layar Halaman Registrasi Hantar">
-              </button>
-              <h3 class="cell-title">19. Registrasi Akun</h3>
-              <p class="cell-desc">Input OTP prematur dihapus dari layar pertama dan CTA diperjelas menjadi Kirim Kode OTP.</p>
-            </article>
+          <div class="todo-banner">
+            CATATAN PRAKTIKUM: Ganti atau tambahkan kutipan verbatim &amp; foto catatan wawancara/observasi asli praktikum Anda di bagian ini sebelum pengumpulan final.
           </div>
         </div>
       </section>
 
       <div class="draw-rule" data-draw-rule></div>
 
-      <section id="alur">
+      <!-- =================================================================
+           03. DEFINE
+           ================================================================= -->
+      <section id="define">
         <div class="section-bar">
-          <span class="section-bar-left"><span class="section-bar-num">02 /</span> ALUR HANTAR</span>
-          <span class="section-bar-right">STICKY SCROLLYTELLING · 01 → 04</span>
+          <span class="section-bar-left"><span class="section-bar-num">03 /</span> DEFINE</span>
+          <span class="section-bar-right">OLAH RISET · RUMUSAN MASALAH · HOW MIGHT WE</span>
         </div>
 
         <div class="block">
           <div class="block-head">
-            <h2 class="block-title" data-reveal="left">Telusuri alur saat <em>scroll.</em></h2>
+            <h2 class="block-title" data-reveal="left">Merumuskan masalah <em>inti.</em></h2>
             <p class="block-lead" data-reveal="right" style="--reveal-d: 100ms;">
-              Gulir tiap langkah di kiri atau klik langsung. Layar di kanan tetap terkunci dan berganti mengikuti konteks yang sedang dibaca.
+              Temuan dari fase Empathize dikelompokkan dan diprioritaskan untuk menentukan masalah mana yang paling berdampak jika diselesaikan terlebih dahulu.
             </p>
           </div>
 
-          <div class="scrolly crosshair-box" data-scrolly>
+          <div class="phase-grid crosshair-box" data-reveal-group>
+            <div class="phase-card">
+              <p class="phase-card-tag">PRIORITAS MASALAH &amp; RUMUSAN MASALAH</p>
+              <h3>Problem Statement</h3>
+              <p><strong>Masalah Prioritas:</strong> Pengguna membutuhkan alur pesan makan yang cepat dan transparan tanpa dipaksa mendaftar di awal, sekaligus cara praktis memantau batas pengeluaran makan mingguan agar tidak boros tanpa sadar.</p>
+              <p><strong>Alasan Pemilihan:</strong> Dua hambatan ini muncul berulang di setiap transaksi harian—memperbaikinya langsung meningkatkan keberhasilan checkout dan memberi pembeda nyata dibanding aplikasi pesan makan biasa.</p>
+            </div>
+
+            <div class="phase-card">
+              <p class="phase-card-tag">HOW MIGHT WE (HMW)</p>
+              <h3>Pertanyaan pemicu pencarian solusi</h3>
+              <ul>
+                <li><strong>HMW #1:</strong> Bagaimana kita membiarkan pengguna langsung menelusuri restoran dan harga tanpa terhalang layar login di awal?</li>
+                <li><strong>HMW #2:</strong> Bagaimana kita menampilkan rincian subtotal, ongkir, voucher, dan total biaya secara konsisten hingga pembayaran selesai?</li>
+                <li><strong>HMW #3:</strong> Bagaimana kita membantu pengguna memantau pengeluaran makan mingguan dan bulanan langsung di dalam aplikasi pesan makan?</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="phase-link-note">
+            <strong>Keterkaitan ke Fase Ideate:</strong> Tiga pertanyaan <em>How Might We</em> di atas langsung digunakan sebagai acuan brainstorming fitur dan penentuan prioritas layar pada fase <strong>04 / Ideate</strong>.
+          </div>
+
+          <div class="todo-banner">
+            CATATAN PRAKTIKUM: Lampirkan gambar artefak Affinity Mapping, User Persona, Customer Journey Map, atau Competitor Analysis dari praktikum Anda di sini jika tersedia.
+          </div>
+        </div>
+      </section>
+
+      <div class="draw-rule" data-draw-rule></div>
+
+      <!-- =================================================================
+           04. IDEATE
+           ================================================================= -->
+      <section id="ideate">
+        <div class="section-bar">
+          <span class="section-bar-left"><span class="section-bar-num">04 /</span> IDEATE</span>
+          <span class="section-bar-right">BRAINSTORMING · PEMILIHAN SOLUSI · ARSITEKTUR</span>
+        </div>
+
+        <div class="block">
+          <div class="block-head">
+            <h2 class="block-title" data-reveal="left">Menghasilkan &amp; memilih <em>ide.</em></h2>
+            <p class="block-lead" data-reveal="right" style="--reveal-d: 100ms;">
+              Dari pertanyaan HMW, ide solusi dieksplorasi lalu diseleksi berdasarkan dampak terbesar terhadap tugas utama pengguna dan keterkaitannya dengan rumusan masalah.
+            </p>
+          </div>
+
+          <div class="principles-grid crosshair-box" data-reveal-group>
+            <div class="principle-cell">
+              <div class="principle-num">IDE 01 · MENJAWAB HMW #1</div>
+              <h3>Browse-First &amp; Mode Tamu</h3>
+              <p>Pengguna langsung masuk ke layar <strong>01. Beranda</strong> tanpa login wall. Login/Registrasi baru diminta saat masuk tab Profil atau melanjutkan transaksi.</p>
+            </div>
+            <div class="principle-cell">
+              <div class="principle-num">IDE 02 · MENJAWAB HMW #2</div>
+              <h3>Rincian Biaya Konsisten + Live Tracking</h3>
+              <p>Rincian Subtotal, Ongkir, Voucher, dan Layanan ditampilkan konsisten hingga BCA Virtual Account, dilanjutkan peta driver + chat dalam satu layar.</p>
+            </div>
+            <div class="principle-cell">
+              <div class="principle-num">IDE 03 · MENJAWAB HMW #3</div>
+              <h3>Tab Rekap Pengeluaran Mingguan &amp; Bulanan</h3>
+              <p>Menempatkan ringkasan pengeluaran, persentase anggaran terpakai, dan grafik 7 hari langsung di tab navigasi bawah agar mudah dicek kapan saja.</p>
+            </div>
+          </div>
+
+          <div class="phase-link-note">
+            <strong>Keterkaitan ke Fase Prototype:</strong> Ketiga ide terpilih di atas langsung dipetakan menjadi <em>Sitemap &amp; Information Architecture</em>, <em>User Flow</em>, <em>Wireflow</em>, <em>UI Kit</em>, hingga 21 layar High-Fidelity pada fase <strong>05 / Prototype</strong>.
+          </div>
+
+          <div class="todo-banner">
+            CATATAN PRAKTIKUM: Tambahkan foto sketsa desain (*crazy 8s* / sketsa kertas) atau hasil dot voting praktikum jika ada.
+          </div>
+        </div>
+      </section>
+
+      <div class="draw-rule" data-draw-rule></div>
+
+      <!-- =================================================================
+           05. PROTOTYPE
+           ================================================================= -->
+      <section id="prototype">
+        <div class="section-bar">
+          <span class="section-bar-left"><span class="section-bar-num">05 /</span> PROTOTYPE</span>
+          <span class="section-bar-right">IA · USER FLOW · WIREFLOW · UI KIT · HIGH-FI · INTERAKTIF</span>
+        </div>
+
+        <div class="block">
+          <div class="block-head">
+            <h2 class="block-title" data-reveal="left">Dari struktur hingga <em>prototipe.</em></h2>
+            <p class="block-lead" data-reveal="right" style="--reveal-d: 100ms;">
+              Perkembangan desain Hantar disusun bertahap dari Sitemap &amp; Information Architecture, User Flow, Wireflow, UI Kit, eksplorasi Logo, 21 layar High-Fidelity, hingga prototipe interaktif yang bisa langsung dicoba.
+            </p>
+          </div>
+
+          <!-- Artefak Awal Prototype: IA, User Flow, Wireflow, UI Kit -->
+          <div class="artifact-grid crosshair-box" data-reveal-group>
+            <figure class="artifact-card" style="margin:0;">
+              <button class="artifact-btn" type="button" data-lightbox="assets/hantar-ia.png" data-caption="Sitemap & Information Architecture Hantar — Memetakan 5 tab utama (Beranda, Pencarian, Rekap, Pesan, Profil) sebagai dasar penyusunan struktur layar.">
+                <img src="assets/hantar-ia.png" alt="Sitemap dan Information Architecture Hantar">
+              </button>
+              <figcaption class="artifact-caption"><strong>5.1 Information Architecture &amp; Sitemap:</strong> Menentukan hierarki 5 menu utama dan pengelompokan fitur sehingga navigasi konsisten sebelum masuk tahap wireframe.</figcaption>
+            </figure>
+
+            <figure class="artifact-card" style="margin:0;">
+              <button class="artifact-btn" type="button" data-lightbox="assets/hantar-userflow.png" data-caption="User Flow Pemesanan Makanan — Memetakan jalur keputusan pengguna dari memilih resto hingga pesanan diterima.">
+                <img src="assets/hantar-userflow.png" alt="User Flow pemesanan makanan Hantar">
+              </button>
+              <figcaption class="artifact-caption"><strong>5.2 User Flow Pemesanan:</strong> Memetakan titik keputusan (pemilihan voucher, metode bayar, status pesanan) sebagai dasar urutan layar pada wireflow.</figcaption>
+            </figure>
+
+            <figure class="artifact-card" style="margin:0;">
+              <button class="artifact-btn" type="button" data-lightbox="assets/hantar-wireflow.png" data-caption="Wireflow Diagram Hantar — Menghubungkan tiap layar low-fidelity/high-fidelity dengan panah alur interaksi antarhalaman.">
+                <img src="assets/hantar-wireflow.png" alt="Wireflow Diagram Hantar">
+              </button>
+              <figcaption class="artifact-caption"><strong>5.3 Wireflow &amp; Low-Fi Mapping:</strong> Menguji konektivitas antarlayar agar tidak ada jalan buntu (*dead-end*) sebelum masuk ke pewarnaan High-Fidelity.</figcaption>
+            </figure>
+
+            <figure class="artifact-card" style="margin:0;">
+              <button class="artifact-btn" type="button" data-lightbox="assets/hantar-uikit.png" data-caption="UI Kit & Design System Hantar — Standarisasi palet hijau tua #14532D, tipografi, tombol, input, kartu, dan komponen tab bar.">
+                <img src="assets/hantar-uikit.png" alt="UI Kit dan Design System Hantar">
+              </button>
+              <figcaption class="artifact-caption"><strong>5.4 UI Kit &amp; Design System:</strong> Menetapkan token warna, skala tipografi, dan komponen berulang supaya 21 layar High-Fidelity tetap seragam.</figcaption>
+            </figure>
+          </div>
+
+          <!-- Eksplorasi Logo -->
+          <figure class="logo-specimen" data-reveal="right" style="margin-bottom: 36px;">
+            <button type="button" data-lightbox="assets/hantar-logo-board.png" data-caption="Eksplorasi Logo Hantar — 3 konsep vektor geometris datar (Pin+Mangkuk, Monogram H+Mangkuk, Mangkuk+3 Bar Budget) beserta wordmark.">
+              <img src="assets/hantar-logo-board.png" alt="Papan eksplorasi tiga konsep logo Hantar">
+            </button>
+            <figcaption>5.5 EKSPLORASI IDENTITAS &amp; LOGO HANTAR — 3 KONSEP VEKTOR GEOMETRIS (KLIK UNTUK PERBESAR)</figcaption>
+          </figure>
+
+          <!-- Skenario Utama: Sticky Phone Scrollytelling -->
+          <div class="block-head" style="margin-top: 24px;">
+            <h3 class="block-title" data-reveal="left" style="font-size: clamp(1.5rem, 2.8vw, 2.2rem);">Skenario utama: <em>Pesan hingga Rekap.</em></h3>
+            <p class="block-lead" data-reveal="right" style="--reveal-d: 100ms;">
+              Gulir tiap langkah di kiri (atau klik) untuk melihat urutan layar skenario utama beserta alasan keputusan desain di setiap tahap.
+            </p>
+          </div>
+
+          <div class="scrolly crosshair-box" data-scrolly style="margin-bottom: 44px;">
             <div class="scrolly-steps" data-reveal="left">
               <button class="scrolly-step is-active" type="button" data-scrolly-step="0" aria-pressed="true">
-                <span class="step-code">STEP 01 / 04 · EKSPLORASI</span>
-                <h3>Mulai dari Beranda, bukan tembok login</h3>
-                <p>Pengguna baru langsung melihat restoran terdekat dan harga menu lewat Mode Tamu untuk menekan drop-off awal.</p>
+                <span class="step-code">SKENARIO 01 / 04 · BERANDA (BROWSE-FIRST)</span>
+                <h3>Mulai dari Beranda tanpa tembok login</h3>
+                <p><strong>Keputusan Desain:</strong> Memakai pola <em>browse-first</em> dengan Mode Tamu agar pengguna langsung melihat restoran terdekat dan promo tanpa terhenti di layar login.</p>
               </button>
 
               <button class="scrolly-step" type="button" data-scrolly-step="1" aria-pressed="false">
-                <span class="step-code">STEP 02 / 04 · CHECKOUT</span>
-                <h3>Rincian biaya jujur sampai Virtual Account</h3>
-                <p>Perhitungan Rp 68.000 + Rp 12.000 − Rp 10.000 + Rp 2.000 = Rp 72.000 konsisten di setiap layar transaksi.</p>
+                <span class="step-code">SKENARIO 02 / 04 · KONFIRMASI PESANAN</span>
+                <h3>Transparansi biaya konsisten sampai bayar</h3>
+                <p><strong>Keputusan Desain:</strong> Subtotal Rp 68.000 + Ongkir Rp 12.000 − Voucher Rp 10.000 + Layanan Rp 2.000 = Rp 72.000 ditampilkan konsisten sampai layar BCA Virtual Account untuk membangun rasa percaya.</p>
               </button>
 
               <button class="scrolly-step" type="button" data-scrolly-step="2" aria-pressed="false">
-                <span class="step-code">STEP 03 / 04 · PENGANTARAN</span>
-                <h3>Pantau driver tanpa pindah banyak layar</h3>
-                <p>Peta posisi real-time, stepper 4 status, dan tombol chat driver dirancang agar mudah dijangkau satu ibu jari.</p>
+                <span class="step-code">SKENARIO 03 / 04 · LIVE TRACKING</span>
+                <h3>Pantau driver &amp; chat dalam satu layar</h3>
+                <p><strong>Keputusan Desain:</strong> Peta GPS, stepper 4 tahap pesanan, dan tombol chat driver diletakkan di area jangkauan ibu jari agar pengguna tidak perlu bolak-balik antarhalaman.</p>
               </button>
 
               <button class="scrolly-step" type="button" data-scrolly-step="3" aria-pressed="false">
-                <span class="step-code">STEP 04 / 04 · KENDALI ANGGARAN</span>
-                <h3>Makan enak, pengeluaran tetap terpantau</h3>
-                <p>Rekap mingguan &amp; bulanan menampilkan persentase anggaran terpakai dan grafik pengeluaran 7 hari.</p>
+                <span class="step-code">SKENARIO 04 / 04 · REKAP PENGELUARAN</span>
+                <h3>Kendali anggaran langsung di tab utama</h3>
+                <p><strong>Keputusan Desain:</strong> Menampilkan kartu ringkasan batas anggaran mingguan (64% dari Rp 600.000) dan grafik batang 7 hari agar pengguna sadar tren belanja makannya.</p>
               </button>
             </div>
 
@@ -476,22 +400,313 @@
               </div>
             </div>
           </div>
+
+          <!-- 3 Mode Prototipe Interaktif -->
+          <div id="prototipe" style="scroll-margin-top: 104px;">
+            <div class="block-head">
+              <h3 class="block-title" data-reveal="left" style="font-size: clamp(1.5rem, 2.8vw, 2.2rem);">Prototipe interaktif <em>langsung.</em></h3>
+              <p class="block-lead" data-reveal="right" style="--reveal-d: 100ms;">
+                Coba langsung 11 layar Hantar lewat hotspot klik, uji simulasi state Checkout → Rekap Budget pada Live Mini-Demo, atau muat tautan Figma Embed.
+              </p>
+            </div>
+
+            <div class="proto-modes" role="tablist" aria-label="Mode prototipe">
+              <button class="proto-mode-btn" type="button" role="tab" id="mode-local" aria-selected="true" aria-controls="panel-local">PROTOTIPE LOKAL (11 LAYAR)</button>
+              <button class="proto-mode-btn" type="button" role="tab" id="mode-live" aria-selected="false" aria-controls="panel-live">LIVE MINI-DEMO</button>
+              <button class="proto-mode-btn" type="button" role="tab" id="mode-figma" aria-selected="false" aria-controls="panel-figma">FIGMA EMBED (IFRAME)</button>
+            </div>
+
+            <div class="proto-grid crosshair-box" id="panel-local" role="tabpanel" aria-labelledby="mode-local" data-prototype>
+              <div class="proto-inspector" data-reveal="left">
+                <div>
+                  <div class="proto-status">
+                    <span class="proto-status-screen" id="proto-code">01 / BERANDA</span>
+                    <span id="proto-history-count">STEP 1</span>
+                  </div>
+                  <h3 class="proto-screen-title" id="proto-title">Beranda Hantar</h3>
+                  <p class="proto-screen-hint" id="proto-hint">
+                    Klik kolom pencarian, kartu Restoran Padang Sederhana, mini bar pesanan aktif, atau 5 tab navigasi di bawah.
+                  </p>
+
+                  <p class="proto-jump-label">LOMPAT LANGSUNG KE LAYAR:</p>
+                  <div class="proto-jumps" id="proto-jumps">
+                    <button class="proto-jump-btn is-active" type="button" data-proto-go="home">01 · Beranda</button>
+                    <button class="proto-jump-btn" type="button" data-proto-go="resto">03 · Detail Resto</button>
+                    <button class="proto-jump-btn" type="button" data-proto-go="cart">04 · Keranjang</button>
+                    <button class="proto-jump-btn" type="button" data-proto-go="checkout">05 · Checkout</button>
+                    <button class="proto-jump-btn" type="button" data-proto-go="tracking">10 · Live Tracking</button>
+                    <button class="proto-jump-btn" type="button" data-proto-go="rekap">13 · Rekap Budget</button>
+                  </div>
+                </div>
+
+                <div class="proto-controls">
+                  <button class="proto-ctrl-btn" type="button" id="proto-back">KEMBALI</button>
+                  <button class="proto-ctrl-btn" type="button" id="proto-reset">RESET KE BERANDA</button>
+                  <button class="proto-ctrl-btn" type="button" id="proto-hints-toggle" aria-pressed="true">HOTSPOT: ON</button>
+                </div>
+              </div>
+
+              <div class="proto-stage" data-reveal="right" style="--reveal-d: 100ms;">
+                <div class="proto-device show-hints" id="proto-device">
+                  <img id="proto-img" src="assets/hantar-home.png" alt="Prototipe interaktif Hantar — Beranda">
+                  <div class="proto-hotspots" id="proto-hotspots" aria-label="Area klik prototipe"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="live-demo-grid crosshair-box" id="panel-live" role="tabpanel" aria-labelledby="mode-live" hidden>
+              <div class="proto-inspector">
+                <div>
+                  <div class="proto-status">
+                    <span class="proto-status-screen">LIVE STATE ENGINE</span>
+                    <span id="live-order-count">0 TRANSAKSI BARU</span>
+                  </div>
+                  <h3 class="proto-screen-title">Simulasi Checkout → Rekap Budget</h3>
+                  <p class="proto-screen-hint">
+                    Ubah jumlah item, pilih voucher (dengan validasi minimal belanja asli), lalu klik <strong>Bayar Sekarang</strong> untuk melihat Rekap Pengeluaran &amp; grafik mingguan berubah secara real-time.
+                  </p>
+
+                  <div class="live-state-box" aria-live="polite">
+                    <div class="live-state-row">
+                      <span>subtotal</span>
+                      <span class="live-state-val" id="state-subtotal">Rp 68.000</span>
+                    </div>
+                    <div class="live-state-row">
+                      <span>voucher</span>
+                      <span class="live-state-val" id="state-voucher">ongkir (-Rp 10.000)</span>
+                    </div>
+                    <div class="live-state-row">
+                      <span>total_bayar</span>
+                      <span class="live-state-val" id="state-total">Rp 72.000</span>
+                    </div>
+                    <div class="live-state-row">
+                      <span>budget_mingguan</span>
+                      <span class="live-state-val" id="state-budget">Rp 384.500 (64%)</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="proto-controls">
+                  <button class="proto-ctrl-btn" type="button" id="live-go-checkout">LAYAR CHECKOUT</button>
+                  <button class="proto-ctrl-btn" type="button" id="live-go-rekap">LAYAR REKAP</button>
+                  <button class="proto-ctrl-btn" type="button" id="live-reset">RESET SIMULASI</button>
+                </div>
+              </div>
+
+              <div class="proto-stage">
+                <div class="mini-phone" id="mini-phone">
+                  <div class="mini-topbar">
+                    <span class="mini-topbar-title" id="mini-topbar-title">Keranjang &amp; Checkout</span>
+                    <div class="mini-view-tabs">
+                      <button class="mini-view-btn is-active" type="button" data-mini-view="checkout">Checkout</button>
+                      <button class="mini-view-btn" type="button" data-mini-view="rekap">Rekap</button>
+                    </div>
+                  </div>
+
+                  <div class="mini-body" id="mini-view-checkout">
+                    <div class="mini-card">
+                      <p class="mini-resto">Restoran Padang Sederhana Bintaro</p>
+
+                      <div class="mini-item">
+                        <div>
+                          <p class="mini-item-name">Ayam Geprek Sambal Korek</p>
+                          <p class="mini-item-price">Rp 26.000</p>
+                        </div>
+                        <div class="mini-stepper">
+                          <button class="mini-step-btn" type="button" data-item="geprek" data-delta="-1" aria-label="Kurangi Ayam Geprek">−</button>
+                          <span class="mini-qty" id="qty-geprek">2</span>
+                          <button class="mini-step-btn" type="button" data-item="geprek" data-delta="1" aria-label="Tambah Ayam Geprek">+</button>
+                        </div>
+                      </div>
+
+                      <div class="mini-item">
+                        <div>
+                          <p class="mini-item-name">Es Teh Manis Jumbo</p>
+                          <p class="mini-item-price">Rp 8.000</p>
+                        </div>
+                        <div class="mini-stepper">
+                          <button class="mini-step-btn" type="button" data-item="esteh" data-delta="-1" aria-label="Kurangi Es Teh">−</button>
+                          <span class="mini-qty" id="qty-esteh">2</span>
+                          <button class="mini-step-btn" type="button" data-item="esteh" data-delta="1" aria-label="Tambah Es Teh">+</button>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="mini-card">
+                      <div class="mini-toggle-row">
+                        <span>Sendok &amp; Garpu Plastik</span>
+                        <button class="mini-switch" type="button" role="switch" id="mini-cutlery" aria-checked="true" aria-label="Sendok dan garpu plastik">
+                          <span class="mini-switch-knob"></span>
+                        </button>
+                      </div>
+                    </div>
+
+                    <div class="mini-card">
+                      <div class="mini-vouchers">
+                        <button class="mini-voucher-btn is-active" type="button" data-voucher="ongkir">
+                          <span>Diskon Ongkir Rp 10.000</span>
+                          <span>Min. 40rb</span>
+                        </button>
+                        <button class="mini-voucher-btn" type="button" data-voucher="diskon30">
+                          <span>Diskon 30% (Maks. 25rb)</span>
+                          <span>Min. 60rb</span>
+                        </button>
+                        <button class="mini-voucher-btn" type="button" data-voucher="none">
+                          <span>Tanpa Voucher</span>
+                          <span>Rp 0</span>
+                        </button>
+                      </div>
+                    </div>
+
+                    <p class="mini-empty-note" id="mini-empty-note" hidden>Keranjang kosong. Tambahkan minimal 1 menu untuk melanjutkan.</p>
+
+                    <div class="mini-card">
+                      <div class="mini-summary-row">
+                        <span>Subtotal</span>
+                        <span id="mini-subtotal">Rp 68.000</span>
+                      </div>
+                      <div class="mini-summary-row">
+                        <span>Ongkos Kirim (1.2 km)</span>
+                        <span id="mini-ongkir">Rp 12.000</span>
+                      </div>
+                      <div class="mini-summary-row mini-summary-row--discount">
+                        <span>Diskon Voucher</span>
+                        <span id="mini-discount">-Rp 10.000</span>
+                      </div>
+                      <div class="mini-summary-row">
+                        <span>Biaya Layanan</span>
+                        <span id="mini-fee">Rp 2.000</span>
+                      </div>
+                      <div class="mini-summary-total">
+                        <span>Total Pembayaran</span>
+                        <span id="mini-total">Rp 72.000</span>
+                      </div>
+                    </div>
+
+                    <button class="mini-pay-btn" type="button" id="mini-pay-btn">Bayar Sekarang · Rp 72.000</button>
+                  </div>
+
+                  <div class="mini-body" id="mini-view-rekap" hidden>
+                    <div class="mini-toast" id="mini-toast" hidden></div>
+
+                    <div class="mini-rekap-card">
+                      <p class="mini-rekap-lbl">Total Pengeluaran (Minggu Ini)</p>
+                      <p class="mini-rekap-val" id="mini-rekap-total">Rp 384.500</p>
+                      <div class="mini-progress-track">
+                        <div class="mini-progress-fill" id="mini-progress-fill" style="width: 64%;"></div>
+                      </div>
+                      <p class="mini-rekap-sub" id="mini-rekap-sub">Terpakai 64% dari anggaran Rp 600.000 (Status Aman)</p>
+                    </div>
+
+                    <div class="mini-card">
+                      <p class="mini-resto" style="margin-bottom: 4px;">Pengeluaran 7 Hari (Kamis = Hari Ini)</p>
+                      <div class="mini-chart">
+                        <div class="mini-bar-col"><div class="mini-bar" style="height: 36%;"></div><span class="mini-bar-day">Sen</span></div>
+                        <div class="mini-bar-col"><div class="mini-bar" style="height: 48%;"></div><span class="mini-bar-day">Sel</span></div>
+                        <div class="mini-bar-col"><div class="mini-bar" style="height: 32%;"></div><span class="mini-bar-day">Rab</span></div>
+                        <div class="mini-bar-col"><div class="mini-bar mini-bar--today" id="mini-bar-today" style="height: 62%;"></div><span class="mini-bar-day">Kam</span></div>
+                        <div class="mini-bar-col"><div class="mini-bar" style="height: 42%;"></div><span class="mini-bar-day">Jum</span></div>
+                        <div class="mini-bar-col"><div class="mini-bar" style="height: 54%;"></div><span class="mini-bar-day">Sab</span></div>
+                        <div class="mini-bar-col"><div class="mini-bar" style="height: 28%;"></div><span class="mini-bar-day">Min</span></div>
+                      </div>
+                    </div>
+
+                    <button class="mini-pay-btn" type="button" id="mini-order-again">+ Buat Pesanan Baru</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="figma-embed-box crosshair-box" id="panel-figma" role="tabpanel" aria-labelledby="mode-figma" hidden>
+              <form class="figma-bar" id="figma-embed-form">
+                <input class="figma-input" id="figma-url-input" type="url" placeholder="Tempel link Figma Prototype (https://www.figma.com/proto/...)" aria-label="Link Figma Prototype">
+                <button class="btn-solid" type="submit">MUAT EMBED</button>
+              </form>
+              <div class="figma-frame-wrap" id="figma-frame-wrap">
+                <div class="figma-empty" id="figma-empty">
+                  <p><strong>File <code>Hantar-WireFlow.fig</code> sudah diekspor dari FigCraft.</strong></p>
+                  <p>Impor file tersebut ke <code>figma.com</code>, klik <strong>Share → Copy link</strong> pada mode Prototype, lalu tempel URL-nya di kolom atas (atau isi permanen di <code>data-figma-url</code> pada <code>index.html</code>).</p>
+                </div>
+                <iframe id="figma-iframe" title="Figma Interactive Prototype — Hantar" hidden allowfullscreen></iframe>
+              </div>
+            </div>
+          </div>
+
+          <!-- Galeri 6 Layar High-Fidelity Inti -->
+          <div class="hairline-grid crosshair-box" data-reveal-group style="margin-top: 36px;">
+            <article class="grid-cell">
+              <div class="cell-top"><span>SCREEN 01</span><span class="cell-badge">BROWSE-FIRST</span></div>
+              <button class="cell-shot" type="button" data-lightbox="assets/hantar-home.png" data-caption="01. Beranda Hantar — Pola browse-first agar pengguna langsung melihat restoran tanpa login wall.">
+                <img src="assets/hantar-home.png" alt="Layar Beranda Hantar">
+              </button>
+              <h3 class="cell-title">01. Beranda</h3>
+              <p class="cell-desc">Akses langsung ke pencarian, kategori, restoran terdekat, dan mini bar pesanan aktif.</p>
+            </article>
+
+            <article class="grid-cell">
+              <div class="cell-top"><span>SCREEN 05</span><span class="cell-badge">RP 72.000 EXACT</span></div>
+              <button class="cell-shot" type="button" data-lightbox="assets/hantar-checkout.png" data-caption="05. Konfirmasi Pesanan — Rincian harga konsisten dari keranjang hingga Virtual Account.">
+                <img src="assets/hantar-checkout.png" alt="Layar Konfirmasi Pesanan Hantar">
+              </button>
+              <h3 class="cell-title">05. Konfirmasi Pesanan</h3>
+              <p class="cell-desc">Transparansi biaya subtotal, ongkir, voucher, dan biaya layanan tanpa angka kejutan.</p>
+            </article>
+
+            <article class="grid-cell">
+              <div class="cell-top"><span>SCREEN 06</span><span class="cell-badge">WCAG 5.02:1</span></div>
+              <button class="cell-shot" type="button" data-lightbox="assets/hantar-voucher.png" data-caption="06. Pilih Voucher — Warna amber dan teks tanggal kedaluwarsa diperbaiki agar lolos kontras WCAG 4.5:1.">
+                <img src="assets/hantar-voucher.png" alt="Layar Pilih Voucher Hantar">
+              </button>
+              <h3 class="cell-title">06. Pilih Voucher</h3>
+              <p class="cell-desc">Aksen amber dipergelap ke #B45309 dan #92400E agar tombol dan masa berlaku terbaca jelas.</p>
+            </article>
+
+            <article class="grid-cell">
+              <div class="cell-top"><span>SCREEN 10</span><span class="cell-badge">LIVE GPS</span></div>
+              <button class="cell-shot" type="button" data-lightbox="assets/hantar-tracking.png" data-caption="10. Live Tracking — Peta posisi driver, 4 tahap pesanan, dan tombol chat langsung.">
+                <img src="assets/hantar-tracking.png" alt="Layar Live Tracking Hantar">
+              </button>
+              <h3 class="cell-title">10. Live Tracking</h3>
+              <p class="cell-desc">Posisi driver, estimasi tiba, dan akses chat disatukan agar status pesanan selalu jelas.</p>
+            </article>
+
+            <article class="grid-cell">
+              <div class="cell-top"><span>SCREEN 13</span><span class="cell-badge">BUDGET TRACKER</span></div>
+              <button class="cell-shot" type="button" data-lightbox="assets/hantar-rekap.png" data-caption="13. Rekap Pengeluaran — Ringkasan anggaran mingguan, grafik 7 hari, dan kategori belanja.">
+                <img src="assets/hantar-rekap.png" alt="Layar Rekap Pengeluaran Hantar">
+              </button>
+              <h3 class="cell-title">13. Rekap Pengeluaran</h3>
+              <p class="cell-desc">Grafik pengeluaran harian dan persentase batas anggaran makan langsung di tab utama.</p>
+            </article>
+
+            <article class="grid-cell">
+              <div class="cell-top"><span>SCREEN 19</span><span class="cell-badge">OTP FLOW FIX</span></div>
+              <button class="cell-shot" type="button" data-lightbox="assets/hantar-register.png" data-caption="19. Halaman Registrasi — Input OTP dipisahkan ke langkah berikutnya setelah kirim nomor HP.">
+                <img src="assets/hantar-register.png" alt="Layar Halaman Registrasi Hantar">
+              </button>
+              <h3 class="cell-title">19. Registrasi Akun</h3>
+              <p class="cell-desc">Input OTP prematur dihapus dari layar pertama dan CTA diperjelas menjadi Kirim Kode OTP.</p>
+            </article>
+          </div>
         </div>
       </section>
 
       <div class="draw-rule" data-draw-rule></div>
 
-      <section id="audit">
+      <!-- =================================================================
+           06. TEST & ITERASI
+           ================================================================= -->
+      <section id="test">
         <div class="section-bar">
-          <span class="section-bar-left"><span class="section-bar-num">03 /</span> AUDIT &amp; IDENTITAS</span>
-          <span class="section-bar-right">BEFORE → AFTER · LOGO EXPLORATION</span>
+          <span class="section-bar-left"><span class="section-bar-num">06 /</span> TEST &amp; ITERASI</span>
+          <span class="section-bar-right">AUDIT AKSESIBILITAS · USABILITY TESTING · BEFORE → AFTER</span>
         </div>
 
         <div class="block">
           <div class="block-head">
-            <h2 class="block-title" data-reveal="left">Diperbaiki lewat <em>bukti</em> audit.</h2>
+            <h2 class="block-title" data-reveal="left">Pengujian &amp; <em>revisi</em> desain.</h2>
             <p class="block-lead" data-reveal="right" style="--reveal-d: 100ms;">
-              Seluruh 21 layar dievaluasi menggunakan audit aksesibilitas dan pemeriksaan kualitas UI sebelum dianggap selesai.
+              Prototipe dievaluasi melalui audit aksesibilitas WCAG/tipografi/alur dan skenario usability testing. Berikut perbandingan temuan sebelum dan sesudah revisi.
             </p>
           </div>
 
@@ -509,66 +724,101 @@
               <div class="metric-lbl">LAYER GRID 4PX &amp; RADIUS DIRAPIKAN</div>
             </div>
             <div class="metric-cell">
-              <div class="metric-val" data-count-to="3">3</div>
-              <div class="metric-lbl">KONSEP LOGO VEKTOR HANTAR</div>
+              <div class="metric-val" data-count-to="21">21</div>
+              <div class="metric-lbl">LAYAR HIGH-FI TERVERIFIKASI</div>
             </div>
           </div>
 
-          <figure class="logo-specimen" data-reveal="right">
-            <button type="button" data-lightbox="assets/hantar-logo-board.png" data-caption="Eksplorasi Logo Hantar — 3 konsep vektor geometris datar beserta pratinjau wordmark.">
-              <img src="assets/hantar-logo-board.png" alt="Papan eksplorasi tiga konsep logo Hantar">
-            </button>
-            <figcaption>SPECIMEN · LOGO EXPLORATION BOARD — HANTAR (KLIK UNTUK PERBESAR)</figcaption>
-          </figure>
+          <div class="revision-table-wrap crosshair-box">
+            <table class="revision-table">
+              <thead>
+                <tr>
+                  <th>TEMUAN PENGUJIAN / AUDIT</th>
+                  <th>SEBELUM REVISI</th>
+                  <th>SESUDAH REVISI</th>
+                  <th>STATUS</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Kontras warna amber &amp; abu-abu gagal WCAG 4.5:1</strong> (14 titik di Beranda, Voucher, Chat, Profil)</td>
+                  <td>Amber <code>#D97706</code> (3.19:1) &amp; abu <code>#94A3B8</code> (2.56:1) sulit dibaca di layar ponsel terang.</td>
+                  <td>Digelapkan ke <code>#B45309</code> (5.02:1), <code>#92400E</code> (6.85:1), dan <code>#64748B</code> (≥ 4.57:1).</td>
+                  <td><span class="status-pill">SUDAH DIREVISI</span></td>
+                </tr>
+                <tr>
+                  <td><strong>Ukuran teks terlalu kecil (10px) &amp; chip terpotong</strong> (43 layer teks + 2 bar chip)</td>
+                  <td>Label promo, expiry voucher, dan meta kartu berukuran 10px; <code>CategoryChips</code> terpotong di tepi kanan.</td>
+                  <td>Seluruh teks dinaikkan ke 11–12px, lebar label <code>Kam</code> disesuaikan, dan gap chip dirapikan ke 4px (0 clipped).</td>
+                  <td><span class="status-pill">SUDAH DIREVISI</span></td>
+                </tr>
+                <tr>
+                  <td><strong>Alur Registrasi meminta kode OTP terlalu awal</strong> (Layar 19. Registrasi)</td>
+                  <td>4 kotak OTP tampil di layar yang sama sebelum pengguna memasukkan &amp; mengirim nomor HP.</td>
+                  <td>Input OTP dipisahkan ke langkah verifikasi berikutnya; tombol utama diperjelas menjadi <strong>Kirim Kode OTP</strong>.</td>
+                  <td><span class="status-pill">SUDAH DIREVISI</span></td>
+                </tr>
+                <tr>
+                  <td><strong>Empty state, error state, &amp; layar Step 2 OTP terpisah</strong></td>
+                  <td>Prototipe baru berfokus pada jalur utama (<em>happy path</em>) dan mode tamu.</td>
+                  <td>Direncanakan pada iterasi berikutnya bersama pengujian <em>System Usability Scale (SUS)</em> lanjutan.</td>
+                  <td><span class="status-pill status-pill--pending">USULAN LANJUTAN</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="todo-banner">
+            CATATAN PRAKTIKUM: Jika Anda melaksanakan Usability Testing &amp; perhitungan skor SUS bersama peserta di kelas, masukkan jumlah peserta (identitas disamarkan), tingkat keberhasilan tugas, dan skor SUS + interpretasinya di sini.
+          </div>
         </div>
       </section>
 
       <div class="draw-rule" data-draw-rule></div>
 
-      <section id="prinsip">
+      <!-- =================================================================
+           07. REFLEKSI & HASIL AKHIR
+           ================================================================= -->
+      <section id="refleksi">
         <div class="section-bar">
-          <span class="section-bar-left"><span class="section-bar-num">04 /</span> PRINSIP KERJA</span>
-          <span class="section-bar-right">CARA BERPIKIR UI/UX</span>
+          <span class="section-bar-left"><span class="section-bar-num">07 /</span> REFLEKSI &amp; HASIL AKHIR</span>
+          <span class="section-bar-right">RINGKASAN · PEMBELAJARAN · PENGEMBANGAN LANJUTAN</span>
         </div>
 
         <div class="block">
+          <div class="block-head">
+            <h2 class="block-title" data-reveal="left">Refleksi &amp; hasil <em>akhir.</em></h2>
+            <p class="block-lead" data-reveal="right" style="--reveal-d: 100ms;">
+              Evaluasi menyeluruh terhadap proses Design Thinking yang telah dijalani selama praktikum dan arah pengembangan produk ke depan.
+            </p>
+          </div>
+
           <div class="principles-grid crosshair-box" data-reveal-group>
             <div class="principle-cell">
-              <div class="principle-num">01 / ALUR</div>
-              <h3>Tugas inti dulu, dekorasi belakangan</h3>
-              <p>Wireflow dan efisiensi langkah pengguna selalu jadi fondasi sebelum memilih warna, ikon, atau animasi.</p>
+              <div class="principle-num">01 / RINGKASAN HASIL</div>
+              <h3>Prototipe end-to-end siap uji</h3>
+              <p>Hantar menghasilkan 21 layar High-Fidelity, 2 overlay, UI Kit, 3 konsep logo, dan 3 mode prototipe interaktif dengan 0 pelanggaran kontras WCAG.</p>
             </div>
             <div class="principle-cell">
-              <div class="principle-num">02 / AKSESIBILITAS</div>
-              <h3>Kontras dan ukuran huruf diuji</h3>
-              <p>Standar WCAG 4.5:1 dan keterbacaan di layar ponsel diuji langsung, bukan sekadar dikira-kira.</p>
+              <div class="principle-num">02 / CONTOH PERUBAHAN DESAIN</div>
+              <h3>Pemisahan OTP di Layar Registrasi</h3>
+              <p>Setelah evaluasi alur, input OTP yang awalnya menumpuk di form daftar dipisah menjadi langkah lanjutan setelah tombol <em>Kirim Kode OTP</em> agar sesuai logika nyata.</p>
             </div>
             <div class="principle-cell">
-              <div class="principle-num">03 / ITERASI</div>
-              <h3>Setiap perubahan punya alasan jelas</h3>
-              <p>Perbaikan before–after dicatat sebagai bukti proses berpikir, bukan sekadar pamer hasil akhir.</p>
+              <div class="principle-num">03 / PENGEMBANGAN LANJUTAN</div>
+              <h3>Empty State, Dark Mode &amp; Uji SUS</h3>
+              <p>Tahap berikutnya adalah melengkapi state error/kosong (resto tutup, VA kedaluwarsa), varian dark mode aplikasi mobile, dan pengujian ke lebih banyak responden.</p>
             </div>
           </div>
-        </div>
-      </section>
 
-      <div class="draw-rule" data-draw-rule></div>
-
-      <section id="kontak">
-        <div class="section-bar">
-          <span class="section-bar-left"><span class="section-bar-num">05 /</span> KONTAK</span>
-          <span class="section-bar-right">TERBUKA UNTUK KOLABORASI</span>
-        </div>
-
-        <div class="block">
-          <div class="contact-grid crosshair-box">
+          <div class="contact-grid crosshair-box" style="margin-top: 32px;">
             <div class="contact-cell" data-reveal="left">
-              <h2>Siap diskusi proyek atau magang UI/UX.</h2>
-              <p>Ingin membahas studi kasus Hantar secara lebih detail atau berkolaborasi membangun produk digital? Hubungi saya lewat email.</p>
+              <h2>Tautan Pengumpulan &amp; Kontak</h2>
+              <p>Portofolio dan prototipe interaktif ini dapat diakses publik tanpa login untuk keperluan penilaian Proyek UAS Perancangan UI/UX.</p>
             </div>
             <div class="contact-cell contact-actions" data-reveal="right" style="--reveal-d: 100ms;">
-              <button class="btn-solid" type="button" id="copy-email-btn" data-email="halo@hantar.app">
-                SALIN EMAIL (HALO@HANTAR.APP)
+              <button class="btn-solid" type="button" id="copy-email-btn" data-email="leorhamanata@gmail.com">
+                SALIN EMAIL (LEORHAMANATA@GMAIL.COM)
               </button>
               <a class="btn-outline" href="#hero">KEMBALI KE ATAS</a>
               <span class="copy-status" id="copy-status" role="status" aria-live="polite"></span>
@@ -578,7 +828,7 @@
       </section>
 
       <footer class="footer">
-        <span>© 2026 HANTAR · UI/UX CASE STUDY &amp; PROTOTYPE</span>
+        <span>© 2026 HANTAR · PROYEK UAS UI/UX — TRPL POLITEKNIK NEGERI MADIUN</span>
         <span>INSPIRED BY <a href="https://getartcraft.com" target="_blank" rel="noopener noreferrer">ARTCRAFT</a> · BUILT WITH VANILLA HTML/CSS/JS</span>
       </footer>
     </div>
