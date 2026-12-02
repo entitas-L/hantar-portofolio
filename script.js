@@ -21,20 +21,71 @@
     syncThemeLabel();
   }
 
-  // Hero Orbital Canvas (Concentric drafting dial + orbiting project nodes)
+  // Lenis Smooth Scroll (graceful fallback if offline)
+  if (!prefersReducedMotion && typeof window.Lenis === "function") {
+    const lenis = new window.Lenis({
+      duration: 1.05,
+      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      smoothWheel: true,
+    });
+
+    const raf = (time) => {
+      lenis.raf(time);
+      window.requestAnimationFrame(raf);
+    };
+    window.requestAnimationFrame(raf);
+
+    document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+      anchor.addEventListener("click", (e) => {
+        const href = anchor.getAttribute("href");
+        if (href && href.length > 1) {
+          const target = document.querySelector(href);
+          if (target) {
+            e.preventDefault();
+            lenis.scrollTo(target, { offset: -52 });
+          }
+        }
+      });
+    });
+  }
+
+  // Hero Orbital Canvas (Concentric drafting dial + orbiting Hantar screen cards + mouse parallax)
   const canvas = document.getElementById("orbital-canvas");
   if (canvas) {
     const ctx = canvas.getContext("2d");
     let width = 0;
     let height = 0;
     let angle = 0;
+    let mouseX = 0;
+    let mouseY = 0;
+    let smoothX = 0;
+    let smoothY = 0;
 
     const nodes = [
-      { radius: 0.27, speed: 0.0022, phase: 0.3, color: "#22C55E", label: "01" },
-      { radius: 0.34, speed: -0.0017, phase: 2.1, color: "#F59E0B", label: "05" },
-      { radius: 0.41, speed: 0.0013, phase: 4.0, color: "#38BDF8", label: "10" },
-      { radius: 0.48, speed: -0.0011, phase: 5.4, color: "#22C55E", label: "13" },
+      { radius: 0.34, speed: 0.0016, phase: 0.35, color: "#22C55E", label: "01", src: "assets/hantar-home.png", depth: 1.0 },
+      { radius: 0.43, speed: -0.0013, phase: 1.45, color: "#F59E0B", label: "05", src: "assets/hantar-checkout.png", depth: 0.88 },
+      { radius: 0.38, speed: 0.0011, phase: 2.65, color: "#38BDF8", label: "10", src: "assets/hantar-tracking.png", depth: 0.94 },
+      { radius: 0.48, speed: -0.001, phase: 3.85, color: "#22C55E", label: "13", src: "assets/hantar-rekap.png", depth: 1.05 },
+      { radius: 0.45, speed: 0.0014, phase: 5.05, color: "#F59E0B", label: "06", src: "assets/hantar-voucher.png", depth: 0.86 },
+      { radius: 0.32, speed: -0.0018, phase: 5.85, color: "#38BDF8", label: "03", src: "assets/hantar-resto.png", depth: 0.92 },
     ];
+
+    nodes.forEach((n) => {
+      const img = new Image();
+      img.src = n.src;
+      n.img = img;
+    });
+
+    if (!prefersReducedMotion) {
+      window.addEventListener(
+        "mousemove",
+        (e) => {
+          mouseX = (e.clientX / Math.max(1, window.innerWidth) - 0.5) * 2;
+          mouseY = (e.clientY / Math.max(1, window.innerHeight) - 0.5) * 2;
+        },
+        { passive: true }
+      );
+    }
 
     const resize = () => {
       const rect = canvas.getBoundingClientRect();
@@ -48,18 +99,21 @@
 
     const draw = () => {
       const isLight = root.getAttribute("data-theme") === "light";
-      const ringColor = isLight ? "rgba(15, 18, 16, 0.1)" : "rgba(255, 255, 255, 0.09)";
-      const tickColor = isLight ? "rgba(15, 18, 16, 0.16)" : "rgba(255, 255, 255, 0.14)";
+      const ringColor = isLight ? "rgba(15, 18, 16, 0.11)" : "rgba(255, 255, 255, 0.09)";
+      const tickColor = isLight ? "rgba(15, 18, 16, 0.18)" : "rgba(255, 255, 255, 0.15)";
       const tileBg = isLight ? "#FFFFFF" : "#14171C";
-      const tileBorder = isLight ? "rgba(15, 18, 16, 0.24)" : "rgba(255, 255, 255, 0.22)";
-      const tileText = isLight ? "#0F1210" : "#F4F5F6";
+      const tileBorder = isLight ? "rgba(15, 18, 16, 0.22)" : "rgba(255, 255, 255, 0.24)";
+
+      smoothX += (mouseX - smoothX) * 0.06;
+      smoothY += (mouseY - smoothY) * 0.06;
 
       ctx.clearRect(0, 0, width, height);
-      const cx = width / 2;
-      const cy = height / 2;
+      const cx = width / 2 + smoothX * 14;
+      const cy = height / 2 + smoothY * 10;
       const base = Math.min(width, height);
+      const cardScale = width < 720 ? 0.68 : 1;
 
-      // Concentric dashed dial rings
+      // Concentric dashed dial rings + colored orbital arcs
       nodes.forEach((n, idx) => {
         const r = base * n.radius;
         ctx.save();
@@ -70,50 +124,67 @@
         ctx.lineWidth = 1;
         ctx.stroke();
 
-        // Colored orbital arc segment
-        const arcStart = n.phase + angle * (n.speed * 180);
+        const theta = n.phase + angle * (n.speed * 180);
         ctx.setLineDash([]);
         ctx.beginPath();
-        ctx.arc(cx, cy, r, arcStart, arcStart + 0.55);
+        ctx.arc(cx, cy, r, theta - 0.65, theta);
         ctx.strokeStyle = n.color;
-        ctx.globalAlpha = 0.65;
-        ctx.lineWidth = 1.5;
+        ctx.globalAlpha = 0.72;
+        ctx.lineWidth = 1.75;
         ctx.stroke();
         ctx.restore();
 
-        // Orbiting sharp drafting tile
-        const theta = n.phase + angle * (n.speed * 180);
-        const x = cx + Math.cos(theta) * r;
-        const y = cy + Math.sin(theta) * r;
-        const size = 34;
+        // Orbiting visual Hantar screen tile with depth parallax
+        const px = cx + Math.cos(theta) * r + smoothX * 18 * n.depth;
+        const py = cy + Math.sin(theta) * r + smoothY * 14 * n.depth;
+        const cardW = Math.round(68 * n.depth * cardScale);
+        const cardH = Math.round(92 * n.depth * cardScale);
 
         ctx.save();
+        ctx.shadowColor = n.color;
+        ctx.shadowBlur = isLight ? 12 : 20;
         ctx.fillStyle = tileBg;
+        ctx.fillRect(px - cardW / 2, py - cardH / 2, cardW, cardH);
+        ctx.restore();
+
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(px - cardW / 2, py - cardH / 2, cardW, cardH);
+        ctx.clip();
+
+        if (n.img && n.img.complete && n.img.naturalWidth > 0) {
+          const drawH = (cardW / n.img.naturalWidth) * n.img.naturalHeight;
+          ctx.drawImage(n.img, px - cardW / 2, py - cardH / 2, cardW, drawH);
+        } else {
+          ctx.fillStyle = tileBg;
+          ctx.fillRect(px - cardW / 2, py - cardH / 2, cardW, cardH);
+        }
+        ctx.restore();
+
+        // Sharp drafting frame + corner accent tag
+        ctx.save();
         ctx.strokeStyle = tileBorder;
         ctx.lineWidth = 1;
-        ctx.fillRect(x - size / 2, y - size / 2, size, size);
-        ctx.strokeRect(x - size / 2, y - size / 2, size, size);
+        ctx.strokeRect(px - cardW / 2, py - cardH / 2, cardW, cardH);
 
-        // Accent corner indicator
         ctx.fillStyle = n.color;
-        ctx.fillRect(x - size / 2, y - size / 2, 6, 6);
-
-        ctx.fillStyle = tileText;
-        ctx.font = '600 11px "JetBrains Mono", monospace';
+        ctx.fillRect(px - cardW / 2, py - cardH / 2, 18, 15);
+        ctx.fillStyle = "#0B0C0E";
+        ctx.font = '700 9px "JetBrains Mono", monospace';
         ctx.textAlign = "center";
         ctx.textBaseline = "middle";
-        ctx.fillText(n.label, x, y + 1);
+        ctx.fillText(n.label, px - cardW / 2 + 9, py - cardH / 2 + 8);
         ctx.restore();
       });
 
-      // Subtle compass ticks on outer dial
-      const outerR = base * 0.48;
+      // Outer compass ticks
+      const outerR = base * 0.49;
       ctx.save();
       ctx.strokeStyle = tickColor;
       ctx.lineWidth = 1;
-      for (let i = 0; i < 36; i += 1) {
-        const a = (i / 36) * Math.PI * 2;
-        const len = i % 3 === 0 ? 10 : 5;
+      for (let i = 0; i < 48; i += 1) {
+        const a = (i / 48) * Math.PI * 2;
+        const len = i % 4 === 0 ? 12 : 5;
         ctx.beginPath();
         ctx.moveTo(cx + Math.cos(a) * (outerR + 8), cy + Math.sin(a) * (outerR + 8));
         ctx.lineTo(cx + Math.cos(a) * (outerR + 8 + len), cy + Math.sin(a) * (outerR + 8 + len));
@@ -489,8 +560,12 @@
         history.push(key);
       }
 
-      protoImg.src = screen.img;
-      protoImg.alt = `Prototipe interaktif Hantar — ${screen.title}`;
+      protoImg.classList.add("is-switching");
+      window.setTimeout(() => {
+        protoImg.src = screen.img;
+        protoImg.alt = `Prototipe interaktif Hantar — ${screen.title}`;
+        protoImg.classList.remove("is-switching");
+      }, 95);
       if (protoCode) protoCode.textContent = screen.code;
       if (protoTitle) protoTitle.textContent = screen.title;
       if (protoHint) protoHint.textContent = screen.hint;
@@ -814,5 +889,66 @@
     }
 
     renderMini();
+  }
+
+  // Staggered Scroll-Triggered Reveal Groups + Animated Metric Counters
+  const revealGroups = Array.from(document.querySelectorAll("[data-reveal-group]"));
+  if (revealGroups.length > 0) {
+    revealGroups.forEach((group) => {
+      Array.from(group.children).forEach((child, idx) => {
+        child.style.setProperty("--stagger-i", String(idx));
+      });
+    });
+
+    const animateCountersIn = (container) => {
+      if (prefersReducedMotion) return;
+
+      container.querySelectorAll("[data-count-to]").forEach((el) => {
+        const target = Number(el.dataset.countTo) || 0;
+        const duration = 760;
+        const start = performance.now();
+        const step = (now) => {
+          const t = Math.min(1, (now - start) / duration);
+          const eased = 1 - Math.pow(1 - t, 3);
+          el.textContent = String(Math.round(target * eased));
+          if (t < 1) window.requestAnimationFrame(step);
+        };
+        window.requestAnimationFrame(step);
+      });
+
+      container.querySelectorAll("[data-count-range]").forEach((el) => {
+        const parts = (el.dataset.countRange || "").split(":").map(Number);
+        if (parts.length !== 2 || parts.some(Number.isNaN)) return;
+        const [from, to] = parts;
+        const duration = 820;
+        const start = performance.now();
+        const step = (now) => {
+          const t = Math.min(1, (now - start) / duration);
+          const eased = 1 - Math.pow(1 - t, 3);
+          const cur = Math.round(from + (to - from) * eased);
+          el.textContent = `${from} → ${cur}`;
+          if (t < 1) window.requestAnimationFrame(step);
+        };
+        window.requestAnimationFrame(step);
+      });
+    };
+
+    if (prefersReducedMotion || !("IntersectionObserver" in window)) {
+      revealGroups.forEach((g) => g.classList.add("is-visible"));
+    } else {
+      const groupObserver = new IntersectionObserver(
+        (entries, obs) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-visible");
+              animateCountersIn(entry.target);
+              obs.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.14 }
+      );
+      revealGroups.forEach((g) => groupObserver.observe(g));
+    }
   }
 })();

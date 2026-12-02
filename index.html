@@ -60,17 +60,19 @@
       <div class="hero-vignette" aria-hidden="true"></div>
 
       <div class="hero-content crosshair-box">
-        <p class="hero-tag">UI/UX CASE STUDY · FOOD DELIVERY &amp; EXPENSE TRACKER</p>
-        <h1 class="hero-wordmark">HANTAR</h1>
-        <p class="hero-headline">Pesan makanan harian dengan <em>presisi.</em></p>
-        <p class="hero-sub">
+        <p class="hero-tag hero-anim" style="--d: 40ms;">UI/UX CASE STUDY · FOOD DELIVERY &amp; EXPENSE TRACKER</p>
+        <h1 class="hero-wordmark" aria-label="HANTAR">
+          <span class="hero-char" style="--i:0;" aria-hidden="true">H</span><span class="hero-char" style="--i:1;" aria-hidden="true">A</span><span class="hero-char" style="--i:2;" aria-hidden="true">N</span><span class="hero-char" style="--i:3;" aria-hidden="true">T</span><span class="hero-char" style="--i:4;" aria-hidden="true">A</span><span class="hero-char" style="--i:5;" aria-hidden="true">R</span>
+        </h1>
+        <p class="hero-headline hero-anim" style="--d: 420ms;">Pesan makanan harian dengan <em>presisi.</em></p>
+        <p class="hero-sub hero-anim" style="--d: 520ms;">
           Merancang alur aplikasi mobile dari wireflow, sistem komponen, hingga audit keterbacaan WCAG—dimulai dari tugas utama pengguna.
         </p>
-        <div class="btn-row">
+        <div class="btn-row hero-anim" style="--d: 620ms;">
           <a class="btn-solid" href="#prototipe">COBA PROTOTIPE INTERAKTIF</a>
           <a class="btn-outline" href="#karya">LIHAT 6 LAYAR INTI</a>
         </div>
-        <div class="hero-meta">
+        <div class="hero-meta hero-anim" style="--d: 720ms;">
           <span>STUDI KASUS: HANTAR</span>
           <span>21 LAYAR + 2 OVERLAY</span>
           <span>FIGCRAFT + WCAG AUDIT</span>
@@ -332,7 +334,7 @@
             </p>
           </div>
 
-          <div class="hairline-grid crosshair-box">
+          <div class="hairline-grid crosshair-box" data-reveal-group>
             <article class="grid-cell">
               <div class="cell-top">
                 <span>SCREEN 01</span>
@@ -493,21 +495,21 @@
             </p>
           </div>
 
-          <div class="metrics-grid crosshair-box">
+          <div class="metrics-grid crosshair-box" data-reveal-group>
             <div class="metric-cell">
-              <div class="metric-val">14 → 0</div>
+              <div class="metric-val" data-count-range="14:0">14 → 0</div>
               <div class="metric-lbl">PELANGGARAN KONTRAS WCAG</div>
             </div>
             <div class="metric-cell">
-              <div class="metric-val">43</div>
+              <div class="metric-val" data-count-to="43">43</div>
               <div class="metric-lbl">TEKS 10PX DINAIKKAN KE 11–12PX</div>
             </div>
             <div class="metric-cell">
-              <div class="metric-val">84</div>
+              <div class="metric-val" data-count-to="84">84</div>
               <div class="metric-lbl">LAYER GRID 4PX &amp; RADIUS DIRAPIKAN</div>
             </div>
             <div class="metric-cell">
-              <div class="metric-val">3</div>
+              <div class="metric-val" data-count-to="3">3</div>
               <div class="metric-lbl">KONSEP LOGO VEKTOR HANTAR</div>
             </div>
           </div>
@@ -530,7 +532,7 @@
         </div>
 
         <div class="block">
-          <div class="principles-grid crosshair-box">
+          <div class="principles-grid crosshair-box" data-reveal-group>
             <div class="principle-cell">
               <div class="principle-num">01 / ALUR</div>
               <h3>Tugas inti dulu, dekorasi belakangan</h3>
@@ -596,6 +598,7 @@
     </div>
   </div>
 
-  <script src="script.js"></script>
+  <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js" defer></script>
+  <script src="script.js" defer></script>
 </body>
 </html>
