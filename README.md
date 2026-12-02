@@ -9,6 +9,7 @@
 ![JavaScript](https://img.shields.io/badge/Vanilla_JS-F7DF1E?style=flat-square&logo=javascript&logoColor=black)
 ![Dependencies](https://img.shields.io/badge/Dependencies-0-14532D?style=flat-square)
 ![WCAG AA](https://img.shields.io/badge/WCAG_AA_Contrast-0_Failures-22C55E?style=flat-square)
+![License: MIT](https://img.shields.io/badge/License-MIT-0F172A?style=flat-square)
 
 <br>
 
@@ -110,3 +111,9 @@ Open **`http://localhost:8124`** in your browser.
 
 - **Web Showcase Aesthetic:** The precision drafting layout, `1px` architectural hairline grid, orbital hero dial, and right-edge calibrated ruler rail are inspired by **[ArtCraft](https://getartcraft.com)**.
 - **UI/UX Design Tooling:** Mobile screens, wireflows, and logo concepts were crafted using **FigCraft** (part of the ArtCraft ecosystem).
+
+---
+
+## License
+
+This project is open source and licensed under the **[MIT License](LICENSE)** — anyone is free to clone, modify, learn from, and build upon it.
