@@ -21,6 +21,31 @@
     syncThemeLabel();
   }
 
+  // Mobile Phase Navigation Drawer
+  const mobileMenuBtn = document.getElementById("mobile-menu-toggle");
+  const mobileDrawer = document.getElementById("mobile-drawer");
+
+  if (mobileMenuBtn && mobileDrawer) {
+    const setDrawer = (open) => {
+      mobileMenuBtn.setAttribute("aria-expanded", String(open));
+      mobileMenuBtn.textContent = open ? "TUTUP" : "MENU";
+      mobileDrawer.hidden = !open;
+    };
+
+    mobileMenuBtn.addEventListener("click", () => {
+      const isOpen = mobileMenuBtn.getAttribute("aria-expanded") === "true";
+      setDrawer(!isOpen);
+    });
+
+    mobileDrawer.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => setDrawer(false));
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && !mobileDrawer.hidden) setDrawer(false);
+    });
+  }
+
   // Lenis Smooth Scroll (trackpad-friendly lerp, graceful fallback if offline)
   let lenisInstance = null;
   if (!prefersReducedMotion && typeof window.Lenis === "function") {
@@ -443,25 +468,50 @@
       }
     });
 
-    // Click-and-drag pan (mouse + touch via Pointer Events)
+    // Click-and-drag pan + 2-finger pinch-to-zoom (mouse + mobile touch)
+    const activePointers = new Map();
+    let lastPinchDist = 0;
+
     lightboxStage.addEventListener("pointerdown", (e) => {
-      isDragging = true;
-      dragStartX = e.clientX - panX;
-      dragStartY = e.clientY - panY;
-      lightboxStage.classList.add("is-dragging");
+      activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
       lightboxStage.setPointerCapture(e.pointerId);
+      if (activePointers.size === 1) {
+        isDragging = true;
+        dragStartX = e.clientX - panX;
+        dragStartY = e.clientY - panY;
+        lightboxStage.classList.add("is-dragging");
+      } else if (activePointers.size === 2) {
+        isDragging = false;
+        const pts = Array.from(activePointers.values());
+        lastPinchDist = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y);
+      }
     });
 
     lightboxStage.addEventListener("pointermove", (e) => {
-      if (!isDragging) return;
-      panX = e.clientX - dragStartX;
-      panY = e.clientY - dragStartY;
-      applyTransform();
+      if (!activePointers.has(e.pointerId)) return;
+      activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+
+      if (activePointers.size === 2) {
+        const pts = Array.from(activePointers.values());
+        const dist = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y);
+        if (lastPinchDist > 10 && dist > 10) {
+          zoomBy(dist / lastPinchDist);
+        }
+        lastPinchDist = dist;
+      } else if (isDragging && activePointers.size === 1) {
+        panX = e.clientX - dragStartX;
+        panY = e.clientY - dragStartY;
+        applyTransform();
+      }
     });
 
-    const endDrag = () => {
-      isDragging = false;
-      lightboxStage.classList.remove("is-dragging");
+    const endDrag = (e) => {
+      activePointers.delete(e.pointerId);
+      if (activePointers.size < 2) lastPinchDist = 0;
+      if (activePointers.size === 0) {
+        isDragging = false;
+        lightboxStage.classList.remove("is-dragging");
+      }
     };
 
     lightboxStage.addEventListener("pointerup", endDrag);
