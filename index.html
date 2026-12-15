@@ -741,10 +741,10 @@
             </div>
 
             <div class="figma-embed-box crosshair-box" id="panel-figma" role="tabpanel" aria-labelledby="mode-figma" hidden>
-              <form class="figma-bar" id="figma-embed-form" data-figma-url="https://www.figma.com/design/oiUHf7sKQYlut9ARzcsCaM/Hantar-WireFlow-Final?node-id=1-3460&t=ljp9L8wybWmaJaGj-1">
-                <input class="figma-input" id="figma-url-input" type="url" value="https://www.figma.com/design/oiUHf7sKQYlut9ARzcsCaM/Hantar-WireFlow-Final?node-id=1-3460&t=ljp9L8wybWmaJaGj-1" placeholder="Tempel link Figma Prototype (https://www.figma.com/proto/...)" aria-label="Link Figma Prototype">
+              <form class="figma-bar" id="figma-embed-form" data-figma-url="https://www.figma.com/design/oiUHf7sKQYlut9ARzcsCaM/Hantar-WireFlow-Final?node-id=1-3460&t=RcMc5zEyeQ91E1vH-1">
+                <input class="figma-input" id="figma-url-input" type="url" value="https://www.figma.com/design/oiUHf7sKQYlut9ARzcsCaM/Hantar-WireFlow-Final?node-id=1-3460&t=RcMc5zEyeQ91E1vH-1" placeholder="Tempel link Figma Prototype (https://www.figma.com/proto/...)" aria-label="Link Figma Prototype">
                 <button class="btn-solid" type="submit">MUAT EMBED</button>
-                <a class="btn-outline" href="https://www.figma.com/design/oiUHf7sKQYlut9ARzcsCaM/Hantar-WireFlow-Final?node-id=1-3460&t=ljp9L8wybWmaJaGj-1" target="_blank" rel="noopener noreferrer">BUKA DI FIGMA</a>
+                <a class="btn-outline" href="https://www.figma.com/design/oiUHf7sKQYlut9ARzcsCaM/Hantar-WireFlow-Final?node-id=1-3460&t=RcMc5zEyeQ91E1vH-1" target="_blank" rel="noopener noreferrer">BUKA DI FIGMA</a>
               </form>
               <div class="figma-frame-wrap" id="figma-frame-wrap">
                 <div class="figma-empty" id="figma-empty">
@@ -830,8 +830,83 @@
           <div class="block-head">
             <h2 class="block-title" data-reveal="left">Pengujian &amp; <em>revisi</em> desain.</h2>
             <p class="block-lead" data-reveal="right" style="--reveal-d: 100ms;">
-              Prototipe dievaluasi melalui audit aksesibilitas WCAG/tipografi/alur dan skenario usability testing. Berikut perbandingan temuan sebelum dan sesudah revisi.
+              Prototipe Hantar diuji langsung pada perangkat mobile menggunakan metode Qualitative Task-Based Usability Testing, dilengkapi audit aksesibilitas WCAG dan revisi Before → After.
             </p>
+          </div>
+
+          <!-- Dokumentasi Usability Testing -->
+          <div class="ut-showcase crosshair-box" data-reveal-group>
+            <div class="ut-media-col">
+              <div class="ut-photo-pair">
+                <button class="ut-photo-btn" type="button" data-lightbox="assets/ut-peserta-1.jpg" data-caption="Dokumentasi Usability Testing — Peserta uji mencoba prototipe Hantar langsung di perangkat mobile.">
+                  <img src="assets/ut-peserta-1.jpg" alt="Peserta uji menunjukkan layar prototipe Hantar di ponsel">
+                </button>
+                <button class="ut-photo-btn" type="button" data-lightbox="assets/ut-peserta-2.jpg" data-caption="Dokumentasi Sesi Task-Based Testing — Observasi langsung saat peserta menelusuri alur pemesanan Hantar.">
+                  <img src="assets/ut-peserta-2.jpg" alt="Sesi observasi peserta mengoperasikan prototipe Hantar di ponsel">
+                </button>
+              </div>
+
+              <div class="ut-respondent-card">
+                <p class="ut-respondent-name">Peserta Uji 01 (Identitas Disamarkan)</p>
+                <p class="ut-respondent-meta">MAHASISWA · TASK-BASED MOBILE TESTING</p>
+                <p class="ut-respondent-quote">&ldquo;Berandanya lebih rapi dari aplikasi pesan makan biasa, alur dari pilih resto, voucher, sampai cek rekap pengeluaran langsung mudah dipahami.&rdquo;</p>
+              </div>
+            </div>
+
+            <div class="ut-info-col">
+              <div class="ut-method-box">
+                <p class="phase-card-tag">6.1 METODE TESTING</p>
+                <h3>Qualitative Usability Testing</h3>
+                <ul>
+                  <li><strong>Metode:</strong> Qualitative Testing (observasi langsung di layar ponsel).</li>
+                  <li><strong>Teknik:</strong> Task-based testing pada prototipe Figma + wawancara singkat.</li>
+                  <li><strong>Jumlah Responden:</strong> 1 orang (identitas pribadi disamarkan sesuai ketentuan).</li>
+                </ul>
+              </div>
+
+              <div>
+                <p class="phase-card-tag">6.2 HASIL PENGUJIAN TASK (5/5 BERHASIL)</p>
+                <h3 class="ut-table-heading">Hasil Pengujian Skenario Tugas</h3>
+                <div class="revision-table-wrap" style="margin-top:0;">
+                  <table class="revision-table">
+                    <thead>
+                      <tr>
+                        <th>TASK</th>
+                        <th>STATUS</th>
+                        <th>CATATAN</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td><strong>Membuka App &amp; Beranda</strong></td>
+                        <td><span class="status-pill">BERHASIL</span></td>
+                        <td>Mudah dipahami tanpa login wall</td>
+                      </tr>
+                      <tr>
+                        <td><strong>Cari Resto &amp; Masuk Keranjang</strong></td>
+                        <td><span class="status-pill">BERHASIL</span></td>
+                        <td>Alur jelas dan cepat</td>
+                      </tr>
+                      <tr>
+                        <td><strong>Pakai Voucher &amp; Checkout</strong></td>
+                        <td><span class="status-pill">BERHASIL</span></td>
+                        <td>Rincian harga Rp 72.000 jelas</td>
+                      </tr>
+                      <tr>
+                        <td><strong>Live Tracking &amp; Chat Driver</strong></td>
+                        <td><span class="status-pill">BERHASIL</span></td>
+                        <td>Status pesanan mudah dimengerti</td>
+                      </tr>
+                      <tr>
+                        <td><strong>Cek Rekap Pengeluaran</strong></td>
+                        <td><span class="status-pill">BERHASIL</span></td>
+                        <td>Konsisten &amp; grafik mudah dibaca</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
           </div>
 
           <div class="metrics-grid crosshair-box" data-reveal-group>
@@ -892,25 +967,8 @@
             </table>
           </div>
 
-          <div class="phase-grid crosshair-box" data-reveal-group style="margin-top: 24px;">
-            <div class="phase-card">
-              <p class="phase-card-tag">METODE EVALUASI &amp; PENCATATAN</p>
-              <h3>Audit Aksesibilitas &amp; Evaluasi Heuristik Alur</h3>
-              <ul>
-                <li><strong>Cakupan:</strong> Seluruh 21 layar High-Fidelity dan 2 overlay dievaluasi terhadap standar kontras <strong>WCAG 4.5:1</strong>, batas keterbacaan tipografi mobile (≥ 11–12px), konsistensi grid 4px, dan logika alur tugas.</li>
-                <li><strong>Cara Pencatatan:</strong> Setiap temuan dikelompokkan berdasarkan tingkat keparahan (<em>High / Medium / Low</em>), diperbaiki bertahap, lalu diaudit ulang hingga <strong>0 temuan kritis</strong>.</li>
-              </ul>
-            </div>
-
-            <div class="phase-card">
-              <p class="phase-card-tag">SKENARIO USABILITY TESTING (TAHAP LANJUTAN)</p>
-              <h3>3 Skenario Tugas untuk Uji Peserta Daring</h3>
-              <ul>
-                <li><strong>Tugas 1 (Checkout &amp; Voucher):</strong> Pilih Restoran Padang Sederhana, masuk Keranjang, terapkan voucher, hingga selesai bayar.</li>
-                <li><strong>Tugas 2 (Live Tracking):</strong> Cek status pengantaran dan buka komunikasi chat driver dari halaman tracking.</li>
-                <li><strong>Tugas 3 (Rekap Budget):</strong> Buka tab Rekap Pengeluaran dan identifikasi persentase anggaran mingguan yang terpakai, dilanjutkan kuesioner <strong>SUS</strong>.</li>
-              </ul>
-            </div>
+          <div class="phase-link-note">
+            <strong>Keterkaitan ke Refleksi:</strong> Kombinasi hasil <em>Qualitative Task-Based Testing</em> (5/5 tugas berhasil) dan <em>Audit Aksesibilitas WCAG</em> (14 → 0 pelanggaran kontras) menjadi dasar penyusunan pelajaran utama dan rencana iterasi lanjutan pada fase <strong>07 / Refleksi &amp; Hasil Akhir</strong>.
           </div>
         </div>
       </section>
@@ -958,7 +1016,7 @@
               <p>Portofolio dan prototipe interaktif ini dapat diakses publik tanpa login untuk keperluan penilaian Proyek UAS Perancangan UI/UX.</p>
             </div>
             <div class="contact-cell contact-actions" data-reveal="right" style="--reveal-d: 100ms;">
-              <a class="btn-solid" href="https://www.figma.com/design/oiUHf7sKQYlut9ARzcsCaM/Hantar-WireFlow-Final?node-id=1-3460&t=ljp9L8wybWmaJaGj-1" target="_blank" rel="noopener noreferrer">
+              <a class="btn-solid" href="https://www.figma.com/design/oiUHf7sKQYlut9ARzcsCaM/Hantar-WireFlow-Final?node-id=1-3460&t=RcMc5zEyeQ91E1vH-1" target="_blank" rel="noopener noreferrer">
                 BUKA PROTOTIPE DI FIGMA
               </a>
               <button class="btn-outline" type="button" id="copy-email-btn" data-email="leorhamanata@gmail.com">
